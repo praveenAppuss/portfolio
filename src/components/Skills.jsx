@@ -12,8 +12,8 @@ const item = {
 
 export default function Skills() {
   return (
-    <section id="skills" className="py-14 sm:py-20">
-      <div className="max-w-6xl mx-auto px-6">
+    <section id="skills" className="py-12 sm:py-20">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -22,12 +22,12 @@ export default function Skills() {
         >
           <span className="section-eyebrow">Skills</span>
           <h2 className="section-title">My Technical Stack</h2>
-          <p className="mt-2 text-ink-400 text-sm max-w-xl">
+          <p className="mt-2 text-ink-400 text-xs sm:text-sm max-w-xl">
             Technologies and tools I have actively learned and used in building my projects.
           </p>
         </motion.div>
 
-        <div className="mt-8 space-y-8">
+        <div className="mt-6 sm:mt-8 space-y-6 sm:space-y-8">
           {Object.entries(skills).map(([category, items], idx) => (
             <motion.div
               key={category}
@@ -36,7 +36,7 @@ export default function Skills() {
               viewport={{ once: true, margin: '-60px' }}
               transition={{ duration: 0.5, delay: idx * 0.05 }}
             >
-              <h3 className="font-mono text-xs uppercase tracking-[0.2em] text-accent-cyan/90 mb-4">
+              <h3 className="font-mono text-[11px] sm:text-xs uppercase tracking-[0.18em] sm:tracking-[0.2em] text-accent-cyan/90 mb-3 sm:mb-4">
                 {category}
               </h3>
               <motion.div
@@ -44,14 +44,14 @@ export default function Skills() {
                 initial="hidden"
                 whileInView="show"
                 viewport={{ once: true, margin: '-60px' }}
-                className="flex flex-wrap gap-3"
+                className="flex flex-wrap gap-2 sm:gap-3"
               >
                 {items.map((skill) => (
                   <motion.span
                     key={skill}
                     variants={item}
                     whileHover={{ y: -3, scale: 1.03 }}
-                    className="card !p-0 px-4 py-2.5 text-sm text-ink-100 font-medium cursor-default
+                    className="card !p-0 px-3 sm:px-4 py-2 sm:py-2.5 text-xs sm:text-sm text-ink-100 font-medium cursor-default
                       hover:shadow-glow-blue hover:border-accent-blue/30 transition-all"
                   >
                     {skill}

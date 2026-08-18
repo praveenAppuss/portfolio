@@ -70,7 +70,6 @@ export default function Contact() {
     const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID
     const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY
 
-    // Fallback info if keys aren't configured yet
     if (!serviceId || !templateId || !publicKey) {
       setLoading(false)
       setErrorMessage(
@@ -111,8 +110,8 @@ export default function Contact() {
   ]
 
   return (
-    <section id="contact" className="py-14 sm:py-20">
-      <div className="max-w-6xl mx-auto px-6">
+    <section id="contact" className="py-12 sm:py-20">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -121,31 +120,31 @@ export default function Contact() {
         >
           <span className="section-eyebrow">Contact</span>
           <h2 className="section-title">Get in touch with me.</h2>
-          <p className="mt-2 text-ink-400 text-sm max-w-xl">
+          <p className="mt-2 text-ink-400 text-xs sm:text-sm max-w-xl">
             Whether you have a job opportunity, a project proposal, or just want to connect, feel free to send me a message!
           </p>
         </motion.div>
 
-        <div className="mt-8 grid lg:grid-cols-5 gap-8">
+        <div className="mt-6 sm:mt-8 grid lg:grid-cols-5 gap-6 sm:gap-8">
           {/* Contact Details Column */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-60px' }}
             transition={{ duration: 0.5 }}
-            className="lg:col-span-2 space-y-4"
+            className="lg:col-span-2 space-y-3 sm:space-y-4"
           >
-            <p className="text-ink-400 text-sm leading-relaxed mb-4">
-              I am open to full-time developer roles, junior positions, and freelance projects. Direct messages will be sent to <span className="text-ink-200 font-mono text-xs bg-white/[0.05] px-2 py-1 rounded">praveenmp315@gmail.com</span>.
+            <p className="text-ink-400 text-xs sm:text-sm leading-relaxed mb-3 sm:mb-4">
+              I am open to full-time developer roles, junior positions, and freelance projects. Direct messages will be sent to <span className="text-ink-200 font-mono text-[11px] sm:text-xs bg-white/[0.05] px-2 py-0.5 rounded break-all">praveenmp315@gmail.com</span>.
             </p>
 
             {contactLinks.map(({ icon: Icon, label, href }) => {
               const content = (
-                <div className="card !p-4 flex items-center gap-3.5 hover:shadow-glow-blue transition-all">
-                  <div className="w-10 h-10 rounded-xl bg-white/[0.05] flex items-center justify-center shrink-0 border border-white/[0.08]">
-                    <Icon className="text-accent-cyan text-lg" />
+                <div className="card !p-3.5 sm:!p-4 flex items-center gap-3 sm:gap-3.5 hover:shadow-glow-blue transition-all">
+                  <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-white/[0.05] flex items-center justify-center shrink-0 border border-white/[0.08]">
+                    <Icon className="text-accent-cyan text-base sm:text-lg shrink-0" />
                   </div>
-                  <span className="text-sm font-medium text-ink-200 truncate">{label}</span>
+                  <span className="text-xs sm:text-sm font-medium text-ink-200 truncate">{label}</span>
                 </div>
               )
               return href ? (
@@ -166,12 +165,12 @@ export default function Contact() {
             transition={{ duration: 0.5, delay: 0.1 }}
             onSubmit={handleSubmit}
             noValidate
-            className="lg:col-span-3 card !p-7 sm:!p-8 space-y-5 border-white/[0.08]"
+            className="lg:col-span-3 card !p-5 sm:!p-8 space-y-4 sm:space-y-5 border-white/[0.08]"
           >
-            <div className="grid sm:grid-cols-2 gap-5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
               {/* Name input */}
               <div>
-                <label htmlFor="name" className="text-xs font-mono uppercase tracking-wider text-ink-400 block mb-1.5">
+                <label htmlFor="name" className="text-[11px] sm:text-xs font-mono uppercase tracking-wider text-ink-400 block mb-1">
                   Your Name *
                 </label>
                 <input
@@ -182,12 +181,12 @@ export default function Contact() {
                   onChange={handleChange}
                   onBlur={handleBlur}
                   placeholder="Praveen"
-                  className="w-full rounded-xl bg-white/[0.04] border border-white/[0.1] px-4 py-3 text-sm
+                  className="w-full rounded-xl bg-white/[0.04] border border-white/[0.1] px-3.5 py-2.5 sm:px-4 sm:py-3 text-xs sm:text-sm
                     text-ink-100 placeholder:text-ink-700 focus:outline-none focus:border-accent-purple/70
                     focus:ring-1 focus:ring-accent-purple/40 transition-colors"
                 />
                 {touched.name && errors.name && (
-                  <p className="mt-1.5 text-xs text-red-400 flex items-center gap-1">
+                  <p className="mt-1 text-xs text-red-400 flex items-center gap-1">
                     <span>{errors.name}</span>
                   </p>
                 )}
@@ -195,7 +194,7 @@ export default function Contact() {
 
               {/* Email input */}
               <div>
-                <label htmlFor="email" className="text-xs font-mono uppercase tracking-wider text-ink-400 block mb-1.5">
+                <label htmlFor="email" className="text-[11px] sm:text-xs font-mono uppercase tracking-wider text-ink-400 block mb-1">
                   Your Email *
                 </label>
                 <input
@@ -206,12 +205,12 @@ export default function Contact() {
                   onChange={handleChange}
                   onBlur={handleBlur}
                   placeholder="your.email@example.com"
-                  className="w-full rounded-xl bg-white/[0.04] border border-white/[0.1] px-4 py-3 text-sm
+                  className="w-full rounded-xl bg-white/[0.04] border border-white/[0.1] px-3.5 py-2.5 sm:px-4 sm:py-3 text-xs sm:text-sm
                     text-ink-100 placeholder:text-ink-700 focus:outline-none focus:border-accent-purple/70
                     focus:ring-1 focus:ring-accent-purple/40 transition-colors"
                 />
                 {touched.email && errors.email && (
-                  <p className="mt-1.5 text-xs text-red-400 flex items-center gap-1">
+                  <p className="mt-1 text-xs text-red-400 flex items-center gap-1">
                     <span>{errors.email}</span>
                   </p>
                 )}
@@ -220,7 +219,7 @@ export default function Contact() {
 
             {/* Subject input */}
             <div>
-              <label htmlFor="subject" className="text-xs font-mono uppercase tracking-wider text-ink-400 block mb-1.5">
+              <label htmlFor="subject" className="text-[11px] sm:text-xs font-mono uppercase tracking-wider text-ink-400 block mb-1">
                 Subject *
               </label>
               <input
@@ -231,12 +230,12 @@ export default function Contact() {
                 onChange={handleChange}
                 onBlur={handleBlur}
                 placeholder="Job Opportunity / Project Inquiry"
-                className="w-full rounded-xl bg-white/[0.04] border border-white/[0.1] px-4 py-3 text-sm
+                className="w-full rounded-xl bg-white/[0.04] border border-white/[0.1] px-3.5 py-2.5 sm:px-4 sm:py-3 text-xs sm:text-sm
                   text-ink-100 placeholder:text-ink-700 focus:outline-none focus:border-accent-purple/70
                   focus:ring-1 focus:ring-accent-purple/40 transition-colors"
               />
               {touched.subject && errors.subject && (
-                <p className="mt-1.5 text-xs text-red-400 flex items-center gap-1">
+                <p className="mt-1 text-xs text-red-400 flex items-center gap-1">
                   <span>{errors.subject}</span>
                 </p>
               )}
@@ -244,23 +243,23 @@ export default function Contact() {
 
             {/* Message input */}
             <div>
-              <label htmlFor="message" className="text-xs font-mono uppercase tracking-wider text-ink-400 block mb-1.5">
+              <label htmlFor="message" className="text-[11px] sm:text-xs font-mono uppercase tracking-wider text-ink-400 block mb-1">
                 Message *
               </label>
               <textarea
                 id="message"
                 name="message"
-                rows={5}
+                rows={4}
                 value={values.message}
                 onChange={handleChange}
                 onBlur={handleBlur}
                 placeholder="Hi Praveen, I would like to discuss..."
-                className="w-full rounded-xl bg-white/[0.04] border border-white/[0.1] px-4 py-3 text-sm
+                className="w-full rounded-xl bg-white/[0.04] border border-white/[0.1] px-3.5 py-2.5 sm:px-4 sm:py-3 text-xs sm:text-sm
                   text-ink-100 placeholder:text-ink-700 focus:outline-none focus:border-accent-purple/70
                   focus:ring-1 focus:ring-accent-purple/40 transition-colors resize-none"
               />
               {touched.message && errors.message && (
-                <p className="mt-1.5 text-xs text-red-400 flex items-center gap-1">
+                <p className="mt-1 text-xs text-red-400 flex items-center gap-1">
                   <span>{errors.message}</span>
                 </p>
               )}
@@ -274,7 +273,7 @@ export default function Contact() {
             >
               {loading ? (
                 <>
-                  <HiOutlineArrowPath className="animate-spin text-lg" />
+                  <HiOutlineArrowPath className="animate-spin text-base sm:text-lg shrink-0" />
                   Sending Message...
                 </>
               ) : (
@@ -287,12 +286,12 @@ export default function Contact() {
               <motion.div
                 initial={{ opacity: 0, y: -6 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-sm flex items-start gap-2.5"
+                className="p-3.5 sm:p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs sm:text-sm flex items-start gap-2.5"
               >
-                <HiOutlineCheckCircle className="text-xl shrink-0 mt-0.5" />
+                <HiOutlineCheckCircle className="text-lg sm:text-xl shrink-0 mt-0.5" />
                 <div>
                   <p className="font-semibold">Message sent successfully!</p>
-                  <p className="text-xs text-emerald-300/80 mt-0.5">
+                  <p className="text-[11px] sm:text-xs text-emerald-300/80 mt-0.5">
                     Thank you for reaching out. Your message has been delivered to praveenmp315@gmail.com.
                   </p>
                 </div>
@@ -303,12 +302,12 @@ export default function Contact() {
               <motion.div
                 initial={{ opacity: 0, y: -6 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="p-4 rounded-xl bg-red-500/10 border border-red-500/20 text-red-400 text-sm flex items-start gap-2.5"
+                className="p-3.5 sm:p-4 rounded-xl bg-red-500/10 border border-red-500/20 text-red-400 text-xs sm:text-sm flex items-start gap-2.5"
               >
-                <HiOutlineExclamationTriangle className="text-xl shrink-0 mt-0.5" />
+                <HiOutlineExclamationTriangle className="text-lg sm:text-xl shrink-0 mt-0.5" />
                 <div>
                   <p className="font-semibold">Delivery Notice</p>
-                  <p className="text-xs text-red-300/80 mt-0.5 leading-relaxed">{errorMessage}</p>
+                  <p className="text-[11px] sm:text-xs text-red-300/80 mt-0.5 leading-relaxed">{errorMessage}</p>
                 </div>
               </motion.div>
             )}

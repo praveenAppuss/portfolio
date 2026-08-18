@@ -22,16 +22,16 @@ export default function Navbar() {
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-[60] transition-all duration-300 ${
-        scrolled ? 'py-3' : 'py-5'
+        scrolled ? 'py-2 sm:py-3' : 'py-3 sm:py-5'
       }`}
     >
-      <div className="max-w-6xl mx-auto px-6">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <nav
-          className={`flex items-center justify-between rounded-2xl px-5 transition-all duration-300 ${
-            scrolled ? 'glass shadow-glass py-2.5' : 'py-1'
+          className={`flex items-center justify-between rounded-2xl px-4 sm:px-5 transition-all duration-300 ${
+            scrolled ? 'glass shadow-glass py-2 sm:py-2.5' : 'py-1'
           }`}
         >
-          <a href="#hero" className="font-display font-bold text-lg tracking-tight text-ink-100">
+          <a href="#hero" className="font-display font-bold text-base sm:text-lg tracking-tight text-ink-100">
             Praveen MP
           </a>
 
@@ -57,13 +57,13 @@ export default function Navbar() {
               rel="noreferrer"
               className="btn-primary !py-2 !px-4 !text-xs gap-1.5 shadow-glow-purple"
             >
-              <HiOutlineDocumentArrowDown className="text-sm" />
+              <HiOutlineDocumentArrowDown className="text-sm shrink-0" />
               Download Resume
             </a>
           </div>
 
           <button
-            className="md:hidden text-ink-200 text-2xl"
+            className="md:hidden text-ink-200 text-2xl p-1 focus:outline-none"
             onClick={() => setOpen((o) => !o)}
             aria-label={open ? 'Close menu' : 'Open menu'}
           >
@@ -79,13 +79,13 @@ export default function Navbar() {
               exit={{ opacity: 0, height: 0 }}
               className="md:hidden overflow-hidden mt-2"
             >
-              <ul className="glass rounded-2xl flex flex-col p-4 gap-1">
+              <ul className="glass rounded-2xl flex flex-col p-4 gap-1 border-white/[0.08]">
                 {links.map((link) => (
                   <li key={link.href}>
                     <a
                       href={link.href}
                       onClick={() => setOpen(false)}
-                      className="block py-2.5 px-2 text-sm text-ink-300 hover:text-ink-100"
+                      className="block py-2.5 px-3 text-sm text-ink-300 hover:text-ink-100 hover:bg-white/[0.04] rounded-lg transition-colors"
                     >
                       {link.label}
                     </a>
@@ -100,7 +100,7 @@ export default function Navbar() {
                     onClick={() => setOpen(false)}
                     className="btn-primary w-full justify-center !py-2.5 !text-xs mt-1"
                   >
-                    <HiOutlineDocumentArrowDown className="text-sm" />
+                    <HiOutlineDocumentArrowDown className="text-sm shrink-0" />
                     Download Resume
                   </a>
                 </li>
