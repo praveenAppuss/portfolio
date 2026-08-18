@@ -5,7 +5,7 @@ import { profile } from '../data/portfolioData'
 const codeLines = [
   { indent: 0, tokens: [{ t: 'kw', v: 'class' }, { t: 'cls', v: ' Developer' }, { t: 'pl', v: '(models.Model):' }] },
   { indent: 1, tokens: [{ t: 'var', v: 'name' }, { t: 'pl', v: ' = ' }, { t: 'fn', v: 'CharField' }, { t: 'pl', v: '(' }, { t: 'str', v: '"Praveen MP"' }, { t: 'pl', v: ')' }] },
-  { indent: 1, tokens: [{ t: 'var', v: 'role' }, { t: 'pl', v: ' = ' }, { t: 'str', v: '"Python Django & React Full Stack Developer"' }] },
+  { indent: 1, tokens: [{ t: 'var', v: 'role' }, { t: 'pl', v: ' = ' }, { t: 'str', v: '"Django & React Full Stack Dev"' }] },
   { indent: 1, tokens: [{ t: 'var', v: 'stack' }, { t: 'pl', v: ' = [' }, { t: 'str', v: '"Django"' }, { t: 'pl', v: ', ' }, { t: 'str', v: '"DRF"' }, { t: 'pl', v: ', ' }, { t: 'str', v: '"React"' }, { t: 'pl', v: ', ' }, { t: 'str', v: '"PostgreSQL"' }, { t: 'pl', v: ']' }] },
   { indent: 1, tokens: [{ t: 'var', v: 'main_project' }, { t: 'pl', v: ' = ' }, { t: 'str', v: '"CycleKart"' }] },
   { indent: 0, tokens: [{ t: 'pl', v: '' }] },
@@ -26,41 +26,42 @@ export default function Hero() {
   return (
     <section
       id="hero"
-      className="relative min-h-[90vh] sm:min-h-screen flex items-center pt-24 sm:pt-28 pb-12 sm:pb-16 overflow-hidden bg-grid-lines bg-[size:32px_32px] sm:bg-[size:48px_48px]"
+      className="relative min-h-[85vh] sm:min-h-screen flex items-center pt-20 sm:pt-28 pb-10 sm:pb-16 overflow-hidden bg-grid-lines bg-[size:28px_28px] sm:bg-[size:48px_48px]"
     >
       <div className="absolute inset-0 bg-radial-fade pointer-events-none" />
-      <div className="absolute -top-32 -left-32 w-72 sm:w-96 h-72 sm:h-96 bg-accent-blue/20 rounded-full blur-[100px] sm:blur-[120px] animate-float" />
+      <div className="absolute -top-32 -left-32 w-60 sm:w-96 h-60 sm:h-96 bg-accent-blue/20 rounded-full blur-[90px] sm:blur-[120px] animate-float" />
       <div
-        className="absolute -bottom-32 -right-20 w-72 sm:w-96 h-72 sm:h-96 bg-accent-purple/20 rounded-full blur-[100px] sm:blur-[120px] animate-float"
+        className="absolute -bottom-32 -right-20 w-60 sm:w-96 h-60 sm:h-96 bg-accent-purple/20 rounded-full blur-[90px] sm:blur-[120px] animate-float"
         style={{ animationDelay: '2s' }}
       />
 
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 grid lg:grid-cols-2 gap-8 sm:gap-14 items-center relative z-10 w-full">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 grid lg:grid-cols-2 gap-6 sm:gap-14 items-center relative z-10 w-full">
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, ease: 'easeOut' }}
         >
-          <span className="section-eyebrow inline-flex items-center gap-2 text-[10px] sm:text-xs">
+          <span className="section-eyebrow inline-flex items-center gap-1.5 text-[10px] sm:text-xs">
             <span className="w-1.5 h-1.5 rounded-full bg-accent-cyan animate-pulse shrink-0" />
             Available for Full Stack & Developer Roles
           </span>
 
-          <h1 className="font-display text-[1.65rem] xs:text-3xl sm:text-4xl md:text-5xl lg:text-[3.2rem] font-bold leading-[1.18] sm:leading-[1.1] mt-3 sm:mt-5 text-ink-100 tracking-tight">
+          <h1 className="font-display text-2xl xs:text-3xl sm:text-4xl md:text-5xl lg:text-[3.2rem] font-bold leading-[1.18] sm:leading-[1.1] mt-2.5 sm:mt-5 text-ink-100 tracking-tight">
             Hi, I'm {profile.name} — <br className="hidden sm:inline" />
             <span className="text-gradient block sm:inline mt-1 sm:mt-0">{profile.title}</span>
           </h1>
 
-          <p className="mt-4 sm:mt-6 text-ink-400 text-sm sm:text-base md:text-lg leading-relaxed max-w-xl">
+          <p className="mt-3 sm:mt-6 text-ink-400 text-xs sm:text-base md:text-lg leading-relaxed max-w-xl">
             {profile.intro}
           </p>
 
-          <div className="mt-6 sm:mt-9 flex flex-col xs:flex-row flex-wrap gap-3 sm:gap-4 items-stretch xs:items-center">
-            <a href="#cyclekart" className="btn-primary w-full xs:w-auto justify-center">
+          {/* Compact, modern button row */}
+          <div className="mt-5 sm:mt-8 flex flex-wrap gap-2.5 sm:gap-4 items-center">
+            <a href="#cyclekart" className="btn-primary !py-2 sm:!py-3 !px-4 sm:!px-6 !text-xs sm:!text-sm">
               View My Project
               <HiArrowDown className="transition-transform group-hover:translate-y-0.5 shrink-0" />
             </a>
-            <a href="#contact" className="btn-secondary w-full xs:w-auto justify-center">
+            <a href="#contact" className="btn-secondary !py-2 sm:!py-3 !px-4 sm:!px-6 !text-xs sm:!text-sm">
               <HiOutlineEnvelope className="shrink-0" />
               Contact Me
             </a>
@@ -69,28 +70,29 @@ export default function Hero() {
               download="Praveen_MP_Resume.pdf"
               target="_blank"
               rel="noreferrer"
-              className="btn-secondary w-full xs:w-auto justify-center !border-accent-cyan/40 hover:!border-accent-cyan"
+              className="btn-secondary !py-2 sm:!py-3 !px-4 sm:!px-6 !text-xs sm:!text-sm !border-accent-cyan/40 hover:!border-accent-cyan"
             >
-              <HiOutlineDocumentArrowDown className="text-accent-cyan text-base shrink-0" />
+              <HiOutlineDocumentArrowDown className="text-accent-cyan text-sm sm:text-base shrink-0" />
               Download Resume
             </a>
           </div>
         </motion.div>
 
+        {/* Compact developer.py code window */}
         <motion.div
           initial={{ opacity: 0, y: 24, scale: 0.98 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           transition={{ duration: 0.7, delay: 0.2, ease: 'easeOut' }}
-          className="relative w-full max-w-lg lg:max-w-none mx-auto"
+          className="relative w-full max-w-lg lg:max-w-none mx-auto mt-2 sm:mt-0"
         >
-          <div className="glass rounded-2xl shadow-glass overflow-hidden border-white/[0.08]">
-            <div className="flex items-center gap-2 px-3.5 py-2.5 sm:px-4 sm:py-3 border-b border-white/[0.06] bg-white/[0.02]">
+          <div className="glass rounded-xl sm:rounded-2xl shadow-glass overflow-hidden border-white/[0.08]">
+            <div className="flex items-center gap-2 px-3 py-2 sm:px-4 sm:py-3 border-b border-white/[0.06] bg-white/[0.02]">
               <span className="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-red-400/70 shrink-0" />
               <span className="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-yellow-400/70 shrink-0" />
               <span className="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-green-400/70 shrink-0" />
-              <span className="ml-2 font-mono text-[11px] sm:text-xs text-ink-500 truncate">developer.py</span>
+              <span className="ml-2 font-mono text-[10px] sm:text-xs text-ink-500 truncate">developer.py</span>
             </div>
-            <div className="p-4 sm:p-6 font-mono text-[11px] xs:text-xs sm:text-sm leading-6 sm:leading-7 overflow-x-auto">
+            <div className="p-3 sm:p-6 font-mono text-[10px] sm:text-sm leading-5 sm:leading-7 overflow-x-auto">
               {codeLines.map((line, i) => (
                 <motion.div
                   key={i}
@@ -98,7 +100,7 @@ export default function Hero() {
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ duration: 0.4, delay: 0.6 + i * 0.12 }}
                   className="whitespace-pre"
-                  style={{ paddingLeft: `${line.indent * 1}rem` }}
+                  style={{ paddingLeft: `${line.indent * 0.75}rem` }}
                 >
                   <span className="text-ink-700 select-none mr-2 sm:mr-3">{String(i + 1).padStart(2, '0')}</span>
                   {line.tokens.map((tok, j) => (
