@@ -1,0 +1,4 @@
+﻿User-agent: *
+Allow: /
+
+Sitemap: https://praveenmp.vercel.app/sitemap.xml
