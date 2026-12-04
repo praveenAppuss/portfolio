@@ -181,42 +181,61 @@ export const miniProjects = [
   },
 ]
 
+export const education = [
+  {
+    degree: 'Diploma in Computer Engineering',
+    institution: 'Government Polytechnic College, Kalamassery',
+    period: '2020 – 2023',
+    status: 'Completed',
+    summary:
+      'Built core foundations in computer engineering, programming fundamentals, relational databases, and software concepts.',
+  },
+  {
+    degree: 'Python Full-Stack Development',
+    institution: 'Brototype',
+    period: '2026 – Present',
+    status: 'Ongoing',
+    summary:
+      'Hands-on full-stack software development program focused on Python, Django, Django REST Framework, PostgreSQL, React, and problem solving.',
+  },
+]
+
 export const timeline = [
   {
-    title: 'Diploma in Computer Engineering',
-    desc: 'Completed a Diploma in Computer Engineering, building foundational knowledge in computing and programming.',
+    title: 'HTML, CSS and JavaScript fundamentals',
+    desc: 'Built strong web fundamentals with semantic HTML, responsive CSS layouts, and interactive JavaScript.',
   },
   {
-    title: 'HTML, CSS & JavaScript',
-    desc: 'Started web development by learning web standards, responsive layouts, and interactive JavaScript.',
+    title: 'Python programming',
+    desc: 'Learned core Python syntax, object-oriented programming, data structures, and problem solving.',
   },
   {
-    title: 'Python Programming & DSA',
-    desc: 'Learned core Python programming, object-oriented concepts, data structures and algorithms (DSA), and problem solving.',
+    title: 'PostgreSQL and database fundamentals',
+    desc: 'Practiced relational database modeling, SQL queries, joins, and data integrity with PostgreSQL.',
   },
   {
-    title: 'Django & PostgreSQL',
-    desc: 'Moved into full-stack backend development using Django MVT architecture and PostgreSQL relational databases.',
+    title: 'Django and Django REST Framework',
+    desc: 'Built server-rendered web applications using Django MVT and RESTful APIs with DRF serializers, viewsets, and JWT authentication.',
   },
   {
-    title: 'Django REST Framework',
-    desc: 'Built modular RESTful APIs, serializers, viewsets, and JWT token authentication.',
+    title: 'CycleKart full-stack e-commerce project',
+    desc: 'Developed CycleKart with Django and PostgreSQL, integrating OTP signup, Razorpay payments, coupons, wallet, inventory, and an admin dashboard.',
   },
   {
-    title: 'CycleKart E-commerce Project',
-    desc: 'Built CycleKart, a full-stack e-commerce web application with Razorpay payments, wallet, offers, and admin tools.',
-  },
-  {
-    title: 'React & Redux Toolkit',
-    desc: 'Learned React component architecture, hooks, Redux Toolkit state management, Async Thunks, and responsive UI design.',
+    title: 'React and Redux Toolkit',
+    desc: 'Learned modern React component architecture, hooks, Redux Toolkit state management, Async Thunks, and Tailwind CSS.',
   },
   {
     title: 'User Management System',
-    desc: 'Built a full-stack auth and profile management application featuring JWT refresh flows and Axios interceptors.',
+    desc: 'Built a full-stack authentication and user administration app featuring Django REST Framework, React, JWT refresh flows, and Axios interceptors.',
   },
   {
-    title: 'Brototype Python Full Stack Program',
-    desc: 'Currently developing skills through the Brototype Python Full Stack Development program, practicing DSA and full-stack application development.',
+    title: 'REFLEX reaction-time game',
+    desc: 'Created and deployed REFLEX – Reaction Time Challenge using React and Vite with five-round timing, false-start detection, and persistent localStorage stats.',
+  },
+  {
+    title: 'Continued full-stack development and problem solving',
+    desc: 'Continuously refining full-stack engineering skills, practicing data structures and algorithms, and building practical web applications.',
   },
 ]
 
