@@ -1,11 +1,10 @@
 import { useState, useEffect } from 'react'
-import { motion } from 'framer-motion'
+import { motion, useReducedMotion } from 'framer-motion'
 import { FaGithub, FaCodeCommit, FaFolder } from 'react-icons/fa6'
 import { profile } from '../data/portfolioData'
 
 const GITHUB_USERNAME = profile.github ? profile.github.split('/').pop() : 'praveenAppuss'
 
-// Reusable Image Card with Skeleton Loading & Graceful Fallback
 function GithubImageCard({ title, primarySrc, secondarySrc, alt, fallbackContent, className = '' }) {
   const [currentSrc, setCurrentSrc] = useState(primarySrc)
   const [loading, setLoading] = useState(true)
@@ -25,32 +24,30 @@ function GithubImageCard({ title, primarySrc, secondarySrc, alt, fallbackContent
   }
 
   return (
-    <div className={`card overflow-hidden relative flex flex-col justify-between border-white/[0.08] p-4 sm:p-6 ${className}`}>
-      <div className="flex flex-wrap items-center justify-between gap-2 mb-3 sm:mb-4">
-        <p className="font-mono text-[11px] sm:text-xs uppercase tracking-wider text-accent-cyan flex items-center gap-2">
-          <FaGithub className="text-xs sm:text-sm text-accent-purple shrink-0" />
+    <div className={`card overflow-hidden relative flex flex-col justify-between ${className}`}>
+      <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <p className="font-mono text-xs uppercase tracking-wider text-accent-cyan flex items-center gap-2">
+          <FaGithub className="text-sm text-accent-cyan shrink-0" />
           {title}
         </p>
         <a
           href={`https://github.com/${GITHUB_USERNAME}`}
           target="_blank"
           rel="noreferrer"
-          className="text-[10px] sm:text-[11px] font-mono text-ink-500 hover:text-accent-cyan transition-colors"
+          className="text-[11px] font-mono text-ink-400 hover:text-accent-cyan transition-colors rounded px-1 focus-ring"
         >
           github.com/{GITHUB_USERNAME}
         </a>
       </div>
 
-      <div className="relative min-h-[140px] sm:min-h-[160px] flex items-center justify-center rounded-xl bg-white/[0.02] p-1.5 sm:p-2 overflow-x-auto">
-        {/* Loading Shimmer Skeleton */}
+      <div className="relative min-h-[150px] sm:min-h-[170px] flex items-center justify-center surface-subtle p-2 overflow-x-auto">
         {loading && !failed && (
-          <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-2 sm:gap-3 bg-base-900/80 rounded-xl backdrop-blur-sm animate-pulse">
-            <div className="w-6 h-6 sm:w-8 sm:h-8 border-2 border-accent-cyan border-t-transparent rounded-full animate-spin" />
-            <span className="font-mono text-[11px] sm:text-xs text-ink-400">Loading GitHub stats...</span>
+          <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-2.5 bg-base-900/85 rounded-xl">
+            <div className="w-6 h-6 border-2 border-accent-cyan border-t-transparent rounded-full animate-spin" />
+            <span className="font-mono text-xs text-ink-400">Loading GitHub stats...</span>
           </div>
         )}
 
-        {/* Remote Image */}
         {!failed && (
           <img
             src={currentSrc}
@@ -64,9 +61,8 @@ function GithubImageCard({ title, primarySrc, secondarySrc, alt, fallbackContent
           />
         )}
 
-        {/* Graceful Error Fallback Component */}
         {failed && (
-          <div className="w-full py-3 sm:py-4 px-2 text-center flex flex-col items-center justify-center">
+          <div className="w-full py-4 px-2 text-center flex flex-col items-center justify-center">
             {fallbackContent}
           </div>
         )}
@@ -77,6 +73,7 @@ function GithubImageCard({ title, primarySrc, secondarySrc, alt, fallbackContent
 
 export default function GithubStats() {
   const [githubData, setGithubData] = useState(null)
+  const prefersReducedMotion = useReducedMotion()
 
   useEffect(() => {
     fetch(`https://api.github.com/users/${GITHUB_USERNAME}`)
@@ -86,55 +83,54 @@ export default function GithubStats() {
   }, [])
 
   return (
-    <section id="github" className="py-12 sm:py-20">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6">
+    <section id="github" className="section-block">
+      <div className="container-shell">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-80px' }}
-          transition={{ duration: 0.6 }}
+          viewport={{ once: true, margin: '-60px' }}
+          transition={{ duration: prefersReducedMotion ? 0 : 0.4 }}
         >
           <span className="section-eyebrow">GitHub Activity</span>
           <h2 className="section-title">Consistency, in commits.</h2>
-          <p className="mt-2 sm:mt-3 text-ink-400 text-xs sm:text-sm max-w-xl">
+          <p className="section-subtitle">
             Live contributions and statistics from{' '}
             <a
               href={`https://github.com/${GITHUB_USERNAME}`}
               target="_blank"
               rel="noreferrer"
-              className="text-accent-cyan font-mono hover:underline"
+              className="text-accent-cyan font-mono hover:underline rounded focus-ring"
             >
               github.com/{GITHUB_USERNAME}
             </a>
           </p>
         </motion.div>
 
-        <div className="mt-6 sm:mt-8 grid grid-cols-1 lg:grid-cols-3 gap-5">
-          {/* 1. CONTRIBUTION GRAPH CARD */}
+        <div className="mt-8 sm:mt-10 grid grid-cols-1 lg:grid-cols-3 gap-5">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-60px' }}
-            transition={{ duration: 0.5 }}
+            viewport={{ once: true, margin: '-40px' }}
+            transition={{ duration: prefersReducedMotion ? 0 : 0.35 }}
             className="lg:col-span-2"
           >
             <GithubImageCard
               title="Contribution Graph"
-              primarySrc={`https://github-readme-activity-graph.vercel.app/graph?username=${GITHUB_USERNAME}&theme=react-dark&bg_color=0D1220&color=22D3EE&line=8B5CF6&point=3B82F6&area=true&hide_border=true`}
-              secondarySrc={`https://streak-stats.demolab.com/?user=${GITHUB_USERNAME}&theme=dark&background=0D1220&stroke=8B5CF6&ring=22D3EE&fire=3B82F6`}
+              primarySrc={`https://github-readme-activity-graph.vercel.app/graph?username=${GITHUB_USERNAME}&theme=react-dark&bg_color=070B14&color=22D3EE&line=3B82F6&point=22D3EE&area=true&hide_border=true`}
+              secondarySrc={`https://streak-stats.demolab.com/?user=${GITHUB_USERNAME}&theme=dark&background=070B14&stroke=3B82F6&ring=22D3EE&fire=3B82F6`}
               alt="GitHub Contribution Graph"
               fallbackContent={
-                <div className="space-y-3 py-2 sm:py-4">
+                <div className="space-y-3 py-3">
                   <p className="text-xs sm:text-sm text-ink-300 font-medium">
                     Explore active repositories and full contribution history directly on GitHub.
                   </p>
-                  <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-4 text-[11px] sm:text-xs font-mono text-ink-400">
-                    <span className="flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-lg bg-white/[0.04] border border-white/[0.08]">
+                  <div className="flex flex-wrap items-center justify-center gap-3 text-xs font-mono text-ink-400">
+                    <span className="pill-tag flex items-center gap-1.5">
                       <FaFolder className="text-accent-cyan shrink-0" />
                       Public Repos: {githubData?.public_repos ?? '20+'}
                     </span>
-                    <span className="flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-lg bg-white/[0.04] border border-white/[0.08]">
-                      <FaCodeCommit className="text-accent-purple shrink-0" />
+                    <span className="pill-tag flex items-center gap-1.5">
+                      <FaCodeCommit className="text-accent-cyan shrink-0" />
                       Active Commits
                     </span>
                   </div>
@@ -142,7 +138,7 @@ export default function GithubStats() {
                     href={`https://github.com/${GITHUB_USERNAME}`}
                     target="_blank"
                     rel="noreferrer"
-                    className="btn-secondary !py-2 !px-4 !text-xs inline-flex items-center gap-2 mt-2"
+                    className="btn-secondary !py-2 !px-4 !text-xs inline-flex mt-2"
                   >
                     <FaGithub /> View Profile on GitHub
                   </a>
@@ -151,18 +147,17 @@ export default function GithubStats() {
             />
           </motion.div>
 
-          {/* 2. GITHUB STATS CARD */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-60px' }}
-            transition={{ duration: 0.5, delay: 0.1 }}
+            viewport={{ once: true, margin: '-40px' }}
+            transition={{ duration: prefersReducedMotion ? 0 : 0.35, delay: prefersReducedMotion ? 0 : 0.05 }}
             className="lg:col-span-1"
           >
             <GithubImageCard
               title="GitHub Stats"
-              primarySrc={`https://github-readme-stats.vercel.app/api?username=${GITHUB_USERNAME}&show_icons=true&theme=transparent&hide_border=true&title_color=8B5CF6&icon_color=22D3EE&text_color=A6ACC1&bg_color=00000000`}
-              secondarySrc={`https://github-readme-stats-fast.vercel.app/api?username=${GITHUB_USERNAME}&show_icons=true&theme=transparent&hide_border=true&title_color=8B5CF6&icon_color=22D3EE&text_color=A6ACC1`}
+              primarySrc={`https://github-readme-stats.vercel.app/api?username=${GITHUB_USERNAME}&show_icons=true&theme=transparent&hide_border=true&title_color=22D3EE&icon_color=3B82F6&text_color=94A3B8&bg_color=00000000`}
+              secondarySrc={`https://github-readme-stats-fast.vercel.app/api?username=${GITHUB_USERNAME}&show_icons=true&theme=transparent&hide_border=true&title_color=22D3EE&icon_color=3B82F6&text_color=94A3B8`}
               alt="GitHub Stats"
               fallbackContent={
                 <div className="w-full space-y-3 py-2 text-left">
@@ -175,23 +170,23 @@ export default function GithubStats() {
                       />
                     )}
                     <div className="min-w-0">
-                      <p className="font-display font-semibold text-xs sm:text-sm text-ink-100 truncate">
+                      <p className="font-display font-semibold text-sm text-ink-100 truncate">
                         {githubData?.name || GITHUB_USERNAME}
                       </p>
-                      <p className="font-mono text-[11px] text-accent-cyan truncate">@{GITHUB_USERNAME}</p>
+                      <p className="font-mono text-xs text-accent-cyan truncate">@{GITHUB_USERNAME}</p>
                     </div>
                   </div>
 
                   <div className="grid grid-cols-2 gap-2.5 text-xs">
-                    <div className="p-2 sm:p-2.5 rounded-lg bg-white/[0.04] border border-white/[0.06]">
-                      <p className="text-ink-500 font-mono text-[9px] sm:text-[10px] uppercase">Public Repos</p>
-                      <p className="text-base sm:text-lg font-bold text-ink-100 font-display">
+                    <div className="p-2.5 rounded-lg bg-base-800 border border-white/[0.06]">
+                      <p className="text-ink-400 font-mono text-[10px] uppercase">Public Repos</p>
+                      <p className="text-lg font-bold text-ink-100 font-display">
                         {githubData?.public_repos ?? 20}
                       </p>
                     </div>
-                    <div className="p-2 sm:p-2.5 rounded-lg bg-white/[0.04] border border-white/[0.06]">
-                      <p className="text-ink-500 font-mono text-[9px] sm:text-[10px] uppercase">Followers</p>
-                      <p className="text-base sm:text-lg font-bold text-ink-100 font-display">
+                    <div className="p-2.5 rounded-lg bg-base-800 border border-white/[0.06]">
+                      <p className="text-ink-400 font-mono text-[10px] uppercase">Followers</p>
+                      <p className="text-lg font-bold text-ink-100 font-display">
                         {githubData?.followers ?? 5}
                       </p>
                     </div>
@@ -201,7 +196,7 @@ export default function GithubStats() {
                     href={`https://github.com/${GITHUB_USERNAME}`}
                     target="_blank"
                     rel="noreferrer"
-                    className="btn-primary w-full justify-center !py-2 !text-xs"
+                    className="btn-primary w-full !py-2 !text-xs"
                   >
                     <FaGithub /> Open GitHub Profile
                   </a>

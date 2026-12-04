@@ -34,7 +34,7 @@ export default function App() {
       <CustomCursor />
       <Navbar />
 
-      <main>
+      <main id="main-content">
         <Hero />
         <About />
         <Skills />

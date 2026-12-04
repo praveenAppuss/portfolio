@@ -3,8 +3,8 @@
 @tailwind utilities;
 
 ::selection {
-  background: rgba(139, 92, 246, 0.35);
-  color: #fff;
+  background: rgba(34, 211, 238, 0.25);
+  color: #f1f5f9;
 }
 
 html {
@@ -15,9 +15,7 @@ html {
 
 body {
   background-color: #070b14;
-  background-image: radial-gradient(circle at 15% 0%, rgba(59, 130, 246, 0.12), transparent 40%),
-    radial-gradient(circle at 85% 15%, rgba(139, 92, 246, 0.12), transparent 40%),
-    radial-gradient(circle at 50% 100%, rgba(34, 211, 238, 0.08), transparent 45%);
+  background-image: radial-gradient(ellipse 80% 45% at 50% -10%, rgba(34, 211, 238, 0.07), transparent 65%);
   overflow-x: hidden;
   width: 100%;
   max-width: 100%;
@@ -31,46 +29,63 @@ body {
   background: #070b14;
 }
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, #3b82f6, #8b5cf6);
+  background: #1e293b;
   border-radius: 8px;
   border: 2px solid #070b14;
 }
+::-webkit-scrollbar-thumb:hover {
+  background: #334155;
+}
 
 @layer components {
-  .glass {
-    @apply bg-white/[0.04] backdrop-blur-xl border border-white/[0.08];
+  .container-shell {
+    @apply max-w-6xl mx-auto px-4 sm:px-6 lg:px-8;
   }
 
-  .glass-hover {
-    @apply transition-all duration-300 hover:bg-white/[0.07] hover:border-white/[0.14];
-  }
-
-  .text-gradient {
-    @apply bg-accent-gradient bg-clip-text text-transparent;
-  }
-
-  .btn-primary {
-    @apply relative inline-flex items-center gap-2 rounded-full px-4 sm:px-6 py-2.5 sm:py-3 font-medium text-xs sm:text-sm text-white
-      bg-accent-gradient bg-[length:200%_auto] bg-left hover:bg-right
-      transition-[background-position,transform] duration-500 ease-out
-      hover:-translate-y-0.5 shadow-glow-purple shrink-0;
-  }
-
-  .btn-secondary {
-    @apply inline-flex items-center gap-2 rounded-full px-4 sm:px-6 py-2.5 sm:py-3 font-medium text-xs sm:text-sm text-ink-200
-      glass glass-hover hover:-translate-y-0.5 transition-transform duration-300 shrink-0;
+  .section-block {
+    @apply py-16 sm:py-24 scroll-mt-20 border-t border-white/[0.05];
   }
 
   .section-eyebrow {
-    @apply font-mono text-[11px] sm:text-xs tracking-[0.2em] sm:tracking-[0.25em] uppercase text-accent-cyan/80;
+    @apply font-mono text-[11px] sm:text-xs tracking-[0.2em] uppercase text-accent-cyan font-medium;
   }
 
   .section-title {
-    @apply font-display text-2xl sm:text-3xl lg:text-4xl font-semibold text-ink-100 mt-2 sm:mt-3 leading-tight;
+    @apply font-display text-2xl sm:text-3xl lg:text-4xl font-semibold text-ink-100 mt-2.5 tracking-tight leading-tight;
+  }
+
+  .section-subtitle {
+    @apply mt-3 text-ink-400 text-sm sm:text-base max-w-2xl leading-relaxed;
   }
 
   .card {
-    @apply glass glass-hover rounded-2xl p-4 sm:p-6;
+    @apply rounded-2xl bg-base-800/90 border border-white/[0.08] p-5 sm:p-6 shadow-card
+      transition-all duration-200 hover:border-white/[0.15] hover:shadow-card-hover;
+  }
+
+  .surface-subtle {
+    @apply rounded-xl bg-base-900/75 border border-white/[0.07];
+  }
+
+  .pill-tag {
+    @apply font-mono text-[11px] sm:text-xs px-2.5 py-1 rounded-md bg-base-900/80 text-ink-300 border border-white/[0.08];
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 sm:px-5 py-2.5 sm:py-3 font-medium text-xs sm:text-sm text-white
+      bg-accent-blue hover:bg-blue-500 transition-colors duration-200 shadow-sm shrink-0
+      focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-cyan focus-visible:ring-offset-2 focus-visible:ring-offset-base-900;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 sm:px-5 py-2.5 sm:py-3 font-medium text-xs sm:text-sm text-ink-200
+      bg-base-800 hover:bg-base-700 border border-white/[0.1] hover:border-accent-cyan/40
+      transition-colors duration-200 shrink-0
+      focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-cyan focus-visible:ring-offset-2 focus-visible:ring-offset-base-900;
+  }
+
+  .focus-ring {
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-cyan focus-visible:ring-offset-2 focus-visible:ring-offset-base-900;
   }
 }
 

@@ -1,44 +1,43 @@
-import { motion } from 'framer-motion'
+import { motion, useReducedMotion } from 'framer-motion'
 import { about } from '../data/portfolioData'
 
 export default function About() {
+  const prefersReducedMotion = useReducedMotion()
+
   return (
-    <section id="about" className="py-12 sm:py-20">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6">
+    <section id="about" className="section-block">
+      <div className="container-shell">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-80px' }}
-          transition={{ duration: 0.6 }}
+          viewport={{ once: true, margin: '-60px' }}
+          transition={{ duration: prefersReducedMotion ? 0 : 0.4 }}
         >
           <span className="section-eyebrow">About Me</span>
           <h2 className="section-title">Junior Python Full Stack Developer.</h2>
         </motion.div>
 
-        <div className="mt-8 sm:mt-12 grid lg:grid-cols-5 gap-6 sm:gap-8 lg:gap-12 items-start">
+        <div className="mt-8 sm:mt-10 grid lg:grid-cols-12 gap-8 lg:gap-10 items-start">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-80px' }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            className="lg:col-span-3 space-y-4 sm:space-y-5"
+            viewport={{ once: true, margin: '-60px' }}
+            transition={{ duration: prefersReducedMotion ? 0 : 0.4, delay: prefersReducedMotion ? 0 : 0.05 }}
+            className="lg:col-span-7 space-y-5"
           >
             {about.paragraphs.map((p, i) => (
-              <p key={i} className="text-ink-400 leading-relaxed text-sm sm:text-base">
+              <p key={i} className="text-ink-300/90 leading-relaxed text-sm sm:text-base">
                 {p}
               </p>
             ))}
 
-            <div className="pt-3 sm:pt-4">
-              <p className="font-mono text-[11px] sm:text-xs text-ink-500 uppercase tracking-wider mb-2.5">
-                Key Technologies I Work With:
+            <div className="pt-2">
+              <p className="font-mono text-xs text-ink-400 uppercase tracking-wider mb-3">
+                Key Technologies
               </p>
-              <div className="flex flex-wrap gap-1.5 sm:gap-2">
+              <div className="flex flex-wrap gap-2">
                 {about.techList.map((tech) => (
-                  <span
-                    key={tech}
-                    className="font-mono text-[11px] sm:text-xs px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg bg-white/[0.04] text-accent-cyan border border-accent-cyan/20"
-                  >
+                  <span key={tech} className="pill-tag text-accent-cyan/95 border-accent-cyan/20">
                     {tech}
                   </span>
                 ))}
@@ -47,16 +46,18 @@ export default function About() {
           </motion.div>
 
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-80px' }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="lg:col-span-2 grid gap-3 sm:gap-4 w-full"
+            viewport={{ once: true, margin: '-60px' }}
+            transition={{ duration: prefersReducedMotion ? 0 : 0.4, delay: prefersReducedMotion ? 0 : 0.1 }}
+            className="lg:col-span-5 grid sm:grid-cols-2 lg:grid-cols-1 gap-3.5"
           >
             {about.highlights.map((h) => (
-              <div key={h.label} className="card hover:shadow-glow-purple transition-shadow">
-                <p className="font-mono text-[10px] sm:text-xs text-accent-cyan uppercase tracking-wider">{h.label}</p>
-                <p className="mt-1.5 font-display text-base sm:text-lg text-ink-100 font-semibold">{h.value}</p>
+              <div key={h.label} className="card !p-4 sm:!p-5">
+                <p className="font-mono text-[11px] text-accent-cyan uppercase tracking-wider">{h.label}</p>
+                <p className="mt-1.5 font-display text-sm sm:text-base text-ink-100 font-semibold leading-snug">
+                  {h.value}
+                </p>
               </div>
             ))}
           </motion.div>

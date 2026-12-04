@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion'
+import { motion, useReducedMotion } from 'framer-motion'
 import { HiArrowDown, HiOutlineEnvelope, HiOutlineDocumentArrowDown } from 'react-icons/hi2'
 import { profile } from '../data/portfolioData'
 
@@ -14,54 +14,49 @@ const codeLines = [
 ]
 
 const tokenColor = {
-  kw: 'text-accent-purple',
+  kw: 'text-accent-blue',
   cls: 'text-accent-cyan',
-  fn: 'text-accent-blue',
+  fn: 'text-sky-300',
   var: 'text-ink-200',
   str: 'text-emerald-400',
   pl: 'text-ink-400',
 }
 
 export default function Hero() {
+  const prefersReducedMotion = useReducedMotion()
+
   return (
     <section
       id="hero"
-      className="relative min-h-[85vh] sm:min-h-screen flex items-center pt-20 sm:pt-28 pb-10 sm:pb-16 overflow-hidden bg-grid-lines bg-[size:28px_28px] sm:bg-[size:48px_48px]"
+      className="relative scroll-mt-20 pt-12 sm:pt-16 lg:pt-20 pb-16 sm:pb-24 overflow-hidden bg-grid-lines bg-[size:36px_36px]"
     >
-      <div className="absolute inset-0 bg-radial-fade pointer-events-none" />
-      <div className="absolute -top-32 -left-32 w-60 sm:w-96 h-60 sm:h-96 bg-accent-blue/20 rounded-full blur-[90px] sm:blur-[120px] animate-float" />
-      <div
-        className="absolute -bottom-32 -right-20 w-60 sm:w-96 h-60 sm:h-96 bg-accent-purple/20 rounded-full blur-[90px] sm:blur-[120px] animate-float"
-        style={{ animationDelay: '2s' }}
-      />
-
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 grid lg:grid-cols-2 gap-6 sm:gap-14 items-center relative z-10 w-full">
+      <div className="container-shell grid lg:grid-cols-12 gap-10 lg:gap-12 items-center relative z-10">
         <motion.div
-          initial={{ opacity: 0, y: 24 }}
+          initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, ease: 'easeOut' }}
+          transition={{ duration: prefersReducedMotion ? 0 : 0.45, ease: 'easeOut' }}
+          className="lg:col-span-7"
         >
-          <span className="section-eyebrow inline-flex items-center gap-1.5 text-[10px] sm:text-xs">
-            <span className="w-1.5 h-1.5 rounded-full bg-accent-cyan animate-pulse shrink-0" />
+          <span className="inline-flex items-center gap-2 rounded-full bg-base-800 border border-white/[0.08] px-3 py-1 font-mono text-[11px] sm:text-xs text-ink-300">
+            <span className="w-1.5 h-1.5 rounded-full bg-accent-cyan shrink-0" />
             Available for Full Stack & Developer Roles
           </span>
 
-          <h1 className="font-display text-2xl xs:text-3xl sm:text-4xl md:text-5xl lg:text-[3.2rem] font-bold leading-[1.18] sm:leading-[1.1] mt-2.5 sm:mt-5 text-ink-100 tracking-tight">
-            Hi, I'm {profile.name} — <br className="hidden sm:inline" />
-            <span className="text-gradient block sm:inline mt-1 sm:mt-0">{profile.title}</span>
+          <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold leading-[1.15] mt-5 text-ink-100 tracking-tight">
+            Hi, I&apos;m {profile.name} —{' '}
+            <span className="block sm:inline text-accent-cyan mt-1 sm:mt-0">{profile.title}</span>
           </h1>
 
-          <p className="mt-3 sm:mt-6 text-ink-400 text-xs sm:text-base md:text-lg leading-relaxed max-w-xl">
+          <p className="mt-5 text-ink-400 text-sm sm:text-base lg:text-lg leading-relaxed max-w-2xl">
             {profile.intro}
           </p>
 
-          {/* Compact, modern button row */}
-          <div className="mt-5 sm:mt-8 flex flex-wrap gap-2.5 sm:gap-4 items-center">
-            <a href="#cyclekart" className="btn-primary !py-2 sm:!py-3 !px-4 sm:!px-6 !text-xs sm:!text-sm">
+          <div className="mt-8 flex flex-wrap gap-3 items-center">
+            <a href="#cyclekart" className="btn-primary">
               View My Project
-              <HiArrowDown className="transition-transform group-hover:translate-y-0.5 shrink-0" />
+              <HiArrowDown className="shrink-0" />
             </a>
-            <a href="#contact" className="btn-secondary !py-2 sm:!py-3 !px-4 sm:!px-6 !text-xs sm:!text-sm">
+            <a href="#contact" className="btn-secondary">
               <HiOutlineEnvelope className="shrink-0" />
               Contact Me
             </a>
@@ -70,57 +65,50 @@ export default function Hero() {
               download="Praveen_MP_Resume.pdf"
               target="_blank"
               rel="noreferrer"
-              className="btn-secondary !py-2 sm:!py-3 !px-4 sm:!px-6 !text-xs sm:!text-sm !border-accent-cyan/40 hover:!border-accent-cyan"
+              className="btn-secondary border-accent-cyan/30 hover:border-accent-cyan/60"
             >
-              <HiOutlineDocumentArrowDown className="text-accent-cyan text-sm sm:text-base shrink-0" />
+              <HiOutlineDocumentArrowDown className="text-accent-cyan text-base shrink-0" />
               Download Resume
             </a>
           </div>
         </motion.div>
 
-        {/* Compact developer.py code window */}
         <motion.div
-          initial={{ opacity: 0, y: 24, scale: 0.98 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          transition={{ duration: 0.7, delay: 0.2, ease: 'easeOut' }}
-          className="relative w-full max-w-lg lg:max-w-none mx-auto mt-2 sm:mt-0"
+          initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: prefersReducedMotion ? 0 : 0.45, delay: prefersReducedMotion ? 0 : 0.1, ease: 'easeOut' }}
+          className="lg:col-span-5 w-full max-w-lg lg:max-w-none mx-auto"
         >
-          <div className="glass rounded-xl sm:rounded-2xl shadow-glass overflow-hidden border-white/[0.08]">
-            <div className="flex items-center gap-2 px-3 py-2 sm:px-4 sm:py-3 border-b border-white/[0.06] bg-white/[0.02]">
-              <span className="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-red-400/70 shrink-0" />
-              <span className="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-yellow-400/70 shrink-0" />
-              <span className="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-green-400/70 shrink-0" />
-              <span className="ml-2 font-mono text-[10px] sm:text-xs text-ink-500 truncate">developer.py</span>
+          <div className="rounded-2xl bg-base-800/95 border border-white/[0.08] shadow-card overflow-hidden">
+            <div className="flex items-center justify-between px-4 py-3 border-b border-white/[0.06] bg-base-900/60">
+              <div className="flex items-center gap-1.5">
+                <span className="w-2.5 h-2.5 rounded-full bg-white/15" />
+                <span className="w-2.5 h-2.5 rounded-full bg-white/15" />
+                <span className="w-2.5 h-2.5 rounded-full bg-white/15" />
+              </div>
+              <span className="font-mono text-xs text-ink-400">developer.py</span>
             </div>
-            <div className="p-3 sm:p-6 font-mono text-[10px] sm:text-sm leading-5 sm:leading-7 overflow-x-auto">
+            <div className="p-4 sm:p-5 font-mono text-[11px] sm:text-[13px] leading-6 overflow-x-auto">
               {codeLines.map((line, i) => (
-                <motion.div
+                <div
                   key={i}
-                  initial={{ opacity: 0, x: -8 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ duration: 0.4, delay: 0.6 + i * 0.12 }}
                   className="whitespace-pre"
                   style={{ paddingLeft: `${line.indent * 0.75}rem` }}
                 >
-                  <span className="text-ink-700 select-none mr-2 sm:mr-3">{String(i + 1).padStart(2, '0')}</span>
+                  <span className="text-ink-700 select-none mr-3">{String(i + 1).padStart(2, '0')}</span>
                   {line.tokens.map((tok, j) => (
                     <span key={j} className={tokenColor[tok.t]}>
                       {tok.v}
                     </span>
                   ))}
-                </motion.div>
+                </div>
               ))}
             </div>
+            <div className="px-4 py-2.5 border-t border-white/[0.06] bg-base-900/50 flex items-center gap-2 font-mono text-[11px] text-ink-400">
+              <span className="w-2 h-2 rounded-full bg-emerald-400 shrink-0" />
+              <span>stack: Django · DRF · React · PostgreSQL</span>
+            </div>
           </div>
-
-          <motion.div
-            className="absolute -bottom-4 -left-3 sm:-bottom-5 sm:-left-5 glass rounded-xl px-3 py-2 sm:px-4 sm:py-3 shadow-glow-blue hidden sm:flex items-center gap-2"
-            animate={{ y: [0, -8, 0] }}
-            transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
-          >
-            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0" />
-            <span className="font-mono text-xs text-ink-300">stack: Django + DRF + React + PostgreSQL</span>
-          </motion.div>
         </motion.div>
       </div>
     </section>
