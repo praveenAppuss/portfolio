@@ -9,14 +9,14 @@
 
 html {
   scroll-behavior: smooth;
-  overflow-x: hidden;
+  overflow-x: clip;
   width: 100%;
 }
 
 body {
   background-color: #070b14;
   background-image: radial-gradient(ellipse 80% 45% at 50% -10%, rgba(34, 211, 238, 0.07), transparent 65%);
-  overflow-x: hidden;
+  overflow-x: clip;
   width: 100%;
   max-width: 100%;
 }
@@ -72,13 +72,13 @@ body {
   }
 
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 sm:px-5 py-2.5 sm:py-3 font-medium text-xs sm:text-sm text-white
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 sm:px-5 py-2.5 sm:py-3 min-h-[44px] sm:min-h-0 font-medium text-xs sm:text-sm text-white
       bg-accent-blue hover:bg-blue-500 transition-colors duration-200 shadow-sm shrink-0
       focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-cyan focus-visible:ring-offset-2 focus-visible:ring-offset-base-900;
   }
 
   .btn-secondary {
-    @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 sm:px-5 py-2.5 sm:py-3 font-medium text-xs sm:text-sm text-ink-200
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 sm:px-5 py-2.5 sm:py-3 min-h-[44px] sm:min-h-0 font-medium text-xs sm:text-sm text-ink-200
       bg-base-800 hover:bg-base-700 border border-white/[0.1] hover:border-accent-cyan/40
       transition-colors duration-200 shrink-0
       focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-cyan focus-visible:ring-offset-2 focus-visible:ring-offset-base-900;

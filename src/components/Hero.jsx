@@ -54,16 +54,16 @@ export default function Hero() {
           initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: prefersReducedMotion ? 0 : 0.45, ease: 'easeOut' }}
-          className="lg:col-span-7"
+          className="lg:col-span-7 min-w-0"
         >
           {profile.availability && (
-            <span className="inline-flex items-center gap-2 rounded-full bg-base-800 border border-white/[0.08] px-3 py-1 font-mono text-[11px] sm:text-xs text-ink-300">
+            <span className="inline-flex items-center gap-2 rounded-full bg-base-800 border border-white/[0.08] px-3 py-1 font-mono text-[11px] sm:text-xs text-ink-300 max-w-full">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0" />
-              {profile.availability}
+              <span className="truncate">{profile.availability}</span>
             </span>
           )}
 
-          <h1 className="font-display text-3xl sm:text-5xl lg:text-[3.25rem] font-bold leading-[1.12] mt-5 text-ink-100 tracking-tight">
+          <h1 className="font-display text-[1.75rem] sm:text-5xl lg:text-[3.25rem] font-bold leading-[1.14] mt-5 text-ink-100 tracking-tight">
             Hello, I&apos;m {profile.name}.
           </h1>
 
@@ -141,7 +141,7 @@ export default function Hero() {
           initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: prefersReducedMotion ? 0 : 0.45, delay: prefersReducedMotion ? 0 : 0.08, ease: 'easeOut' }}
-          className="lg:col-span-5 w-full max-w-lg lg:max-w-none mx-auto"
+          className="lg:col-span-5 min-w-0 w-full max-w-lg lg:max-w-none mx-auto"
         >
           <div className="rounded-2xl bg-base-800/95 border border-white/[0.08] shadow-card overflow-hidden">
             <div className="flex items-center justify-between px-4 py-3 border-b border-white/[0.06] bg-base-900/60">

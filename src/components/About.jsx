@@ -23,7 +23,7 @@ export default function About() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-60px' }}
             transition={{ duration: prefersReducedMotion ? 0 : 0.4, delay: prefersReducedMotion ? 0 : 0.05 }}
-            className="lg:col-span-7 space-y-5 max-w-prose"
+            className="lg:col-span-7 min-w-0 space-y-5 max-w-prose"
           >
             {about.paragraphs.map((p, i) => (
               <p key={i} className="text-ink-300 leading-[1.75] text-sm sm:text-base">
@@ -50,7 +50,7 @@ export default function About() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-60px' }}
             transition={{ duration: prefersReducedMotion ? 0 : 0.4, delay: prefersReducedMotion ? 0 : 0.1 }}
-            className="lg:col-span-5 grid sm:grid-cols-2 lg:grid-cols-1 gap-3.5"
+            className="lg:col-span-5 min-w-0 grid sm:grid-cols-2 lg:grid-cols-1 gap-3.5"
           >
             {about.highlights.map((h) => (
               <div key={h.label} className="card !p-4 sm:!p-5">

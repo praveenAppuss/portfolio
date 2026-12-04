@@ -180,7 +180,7 @@ export default function Navbar() {
           <button
             ref={menuButtonRef}
             type="button"
-            className="md:hidden inline-flex items-center justify-center rounded-lg p-2 text-ink-200 hover:text-ink-100 hover:bg-white/[0.05] border border-white/[0.08] focus-ring"
+            className="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg text-ink-200 hover:text-ink-100 hover:bg-white/[0.05] border border-white/[0.08] focus-ring"
             onClick={() => setOpen((o) => !o)}
             aria-expanded={open}
             aria-controls="mobile-nav"
@@ -209,7 +209,7 @@ export default function Navbar() {
                         href={link.href}
                         onClick={(e) => handleNavClick(e, link.id)}
                         aria-current={isActive ? 'location' : undefined}
-                        className={`block py-2.5 px-3 rounded-lg text-sm font-medium transition-colors focus-ring ${
+                        className={`flex items-center min-h-[44px] py-2.5 px-3 rounded-lg text-sm font-medium transition-colors focus-ring ${
                           isActive
                             ? 'bg-accent-cyan/10 text-accent-cyan border-l-2 border-accent-cyan'
                             : 'text-ink-300 hover:text-ink-100 hover:bg-white/[0.04]'

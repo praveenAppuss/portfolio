@@ -171,7 +171,7 @@ export default function Contact() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-40px' }}
             transition={{ duration: prefersReducedMotion ? 0 : 0.35 }}
-            className="lg:col-span-5 space-y-3.5"
+            className="lg:col-span-5 min-w-0 space-y-3.5"
           >
             <p className="text-ink-400 text-xs sm:text-sm leading-relaxed mb-4">
               I am open to full-time developer roles, junior positions, and freelance projects. Direct messages will be sent to{' '}
@@ -183,11 +183,11 @@ export default function Contact() {
 
             {contactLinks.map(({ icon: Icon, label, href }) => {
               const content = (
-                <div className="card !p-4 flex items-center gap-3.5">
+                <div className="card !p-4 flex items-center gap-3.5 min-w-0">
                   <div className="w-9 h-9 rounded-xl bg-accent-cyan/10 border border-accent-cyan/20 flex items-center justify-center shrink-0">
                     <Icon className="text-accent-cyan text-base shrink-0" />
                   </div>
-                  <span className="text-xs sm:text-sm font-medium text-ink-200 truncate">{label}</span>
+                  <span className="text-xs sm:text-sm font-medium text-ink-200 truncate min-w-0">{label}</span>
                 </div>
               )
               return href ? (
@@ -215,7 +215,7 @@ export default function Contact() {
             onSubmit={handleSubmit}
             noValidate
             aria-busy={loading}
-            className="lg:col-span-7 card !p-5 sm:!p-8 space-y-4 sm:space-y-5"
+            className="lg:col-span-7 min-w-0 card !p-5 sm:!p-8 space-y-4 sm:space-y-5"
           >
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
               <div>

@@ -24,7 +24,7 @@ function GithubImageCard({ title, primarySrc, secondarySrc, alt, fallbackContent
   }
 
   return (
-    <div className={`card overflow-hidden relative flex flex-col justify-between ${className}`}>
+    <div className={`card min-w-0 overflow-hidden relative flex flex-col justify-between ${className}`}>
       <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
         <p className="font-mono text-xs uppercase tracking-wider text-accent-cyan flex items-center gap-2">
           <FaGithub className="text-sm text-accent-cyan shrink-0" />
@@ -43,7 +43,7 @@ function GithubImageCard({ title, primarySrc, secondarySrc, alt, fallbackContent
       <div className="relative min-h-[150px] sm:min-h-[170px] flex items-center justify-center surface-subtle p-2 overflow-x-auto">
         {loading && !failed && (
           <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-2.5 bg-base-900/85 rounded-xl">
-            <div className="w-6 h-6 border-2 border-accent-cyan border-t-transparent rounded-full animate-spin" />
+            <div className="w-6 h-6 border-2 border-accent-cyan border-t-transparent rounded-full animate-spin motion-reduce:animate-none" />
             <span className="font-mono text-xs text-ink-400">Loading GitHub stats...</span>
           </div>
         )}
@@ -112,7 +112,7 @@ export default function GithubStats() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-40px' }}
             transition={{ duration: prefersReducedMotion ? 0 : 0.35 }}
-            className="lg:col-span-2"
+            className="lg:col-span-2 min-w-0"
           >
             <GithubImageCard
               title="Contribution Graph"
@@ -152,7 +152,7 @@ export default function GithubStats() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-40px' }}
             transition={{ duration: prefersReducedMotion ? 0 : 0.35, delay: prefersReducedMotion ? 0 : 0.05 }}
-            className="lg:col-span-1"
+            className="lg:col-span-1 min-w-0"
           >
             <GithubImageCard
               title="GitHub Stats"
@@ -165,7 +165,7 @@ export default function GithubStats() {
                     {githubData?.avatar_url && (
                       <img
                         src={githubData.avatar_url}
-                        alt={GITHUB_USERNAME}
+                        alt={`${GITHUB_USERNAME} avatar`}
                         className="w-9 h-9 rounded-full border border-accent-cyan/40 shrink-0"
                       />
                     )}

@@ -6,7 +6,7 @@ export default function Footer() {
     <footer className="border-t border-white/[0.08] py-10 bg-base-950/70">
       <div className="container-shell flex flex-col md:flex-row items-center justify-between gap-5 text-center md:text-left">
         <div>
-          <h3 className="font-display font-semibold text-base text-ink-100">{profile.name}</h3>
+          <p className="font-display font-semibold text-base text-ink-100">{profile.name}</p>
           <p className="text-xs font-mono text-ink-400 mt-0.5">{profile.title}</p>
           <p className="text-xs text-ink-500 mt-2">
             © 2026 Praveen MP. All rights reserved.
@@ -19,7 +19,7 @@ export default function Footer() {
             target="_blank"
             rel="noreferrer"
             aria-label="GitHub"
-            className="w-9 h-9 rounded-lg bg-base-800 border border-white/[0.08] flex items-center justify-center text-ink-300 hover:text-accent-cyan hover:border-accent-cyan/40 transition-colors focus-ring"
+            className="w-11 h-11 rounded-lg bg-base-800 border border-white/[0.08] flex items-center justify-center text-ink-300 hover:text-accent-cyan hover:border-accent-cyan/40 transition-colors focus-ring"
           >
             <FaGithub className="text-base" />
           </a>
@@ -28,14 +28,14 @@ export default function Footer() {
             target="_blank"
             rel="noreferrer"
             aria-label="LinkedIn"
-            className="w-9 h-9 rounded-lg bg-base-800 border border-white/[0.08] flex items-center justify-center text-ink-300 hover:text-accent-cyan hover:border-accent-cyan/40 transition-colors focus-ring"
+            className="w-11 h-11 rounded-lg bg-base-800 border border-white/[0.08] flex items-center justify-center text-ink-300 hover:text-accent-cyan hover:border-accent-cyan/40 transition-colors focus-ring"
           >
             <FaLinkedin className="text-base" />
           </a>
           <a
             href={`mailto:${profile.email}`}
             aria-label="Email"
-            className="w-9 h-9 rounded-lg bg-base-800 border border-white/[0.08] flex items-center justify-center text-ink-300 hover:text-accent-cyan hover:border-accent-cyan/40 transition-colors focus-ring"
+            className="w-11 h-11 rounded-lg bg-base-800 border border-white/[0.08] flex items-center justify-center text-ink-300 hover:text-accent-cyan hover:border-accent-cyan/40 transition-colors focus-ring"
           >
             <FaEnvelope className="text-base" />
           </a>

@@ -25,6 +25,9 @@ export default function Loader({ show }) {
                   <img
                     src="/images/profile.jpg"
                     alt="Praveen MP"
+                    width={112}
+                    height={112}
+                    loading="eager"
                     onError={() => setImgError(true)}
                     className="w-full h-full object-cover object-[50%_22%] select-none"
                     draggable={false}
@@ -37,11 +40,11 @@ export default function Loader({ show }) {
           <div className="font-mono text-xl sm:text-3xl text-ink-200 text-center">
             <span className="text-accent-blue">const</span>{' '}
             <span className="text-accent-cyan">dev</span> <span className="text-ink-500">=</span>{' '}
-            <span className="text-accent-purple">"Praveen MP"</span>
+            <span className="text-accent-purple">&quot;Praveen MP&quot;</span>
             <motion.span
               className="inline-block w-[2px] h-5 sm:h-6 bg-ink-200 ml-1 align-middle"
               animate={prefersReducedMotion ? { opacity: 1 } : { opacity: [1, 0] }}
-              transition={{ duration: 0.8, repeat: Infinity, repeatType: 'reverse' }}
+              transition={prefersReducedMotion ? { duration: 0 } : { duration: 0.8, repeat: Infinity, repeatType: 'reverse' }}
             />
           </div>
           <motion.div
@@ -49,9 +52,9 @@ export default function Loader({ show }) {
           >
             <motion.div
               className="h-full bg-accent-gradient"
-              initial={{ x: '-100%' }}
+              initial={prefersReducedMotion ? false : { x: '-100%' }}
               animate={prefersReducedMotion ? { x: '0%' } : { x: '100%' }}
-              transition={{ duration: 1, repeat: Infinity, ease: 'easeInOut' }}
+              transition={prefersReducedMotion ? { duration: 0 } : { duration: 1, repeat: Infinity, ease: 'easeInOut' }}
             />
           </motion.div>
         </motion.div>

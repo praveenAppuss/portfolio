@@ -76,7 +76,7 @@ export default function Projects() {
             {mainProject.categories.map((cat) => {
               const Icon = categoryIcons[cat.name] || HiOutlineFolder
               return (
-                <div key={cat.name} className="surface-subtle p-4 sm:p-5">
+                <div key={cat.name} className="surface-subtle p-4 sm:p-5 min-w-0">
                   <div className="flex items-center gap-2 mb-3 text-accent-cyan font-mono text-xs font-semibold uppercase tracking-wider">
                     <Icon className="text-base shrink-0" />
                     <span>{cat.name}</span>
@@ -146,12 +146,12 @@ export default function Projects() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-40px' }}
                 transition={{ duration: prefersReducedMotion ? 0 : 0.35, delay: prefersReducedMotion ? 0 : idx * 0.05 }}
-                className={`card flex flex-col justify-between hover:border-accent-cyan/35 ${
+                className={`card min-w-0 flex flex-col justify-between hover:border-accent-cyan/35 ${
                   project.liveDemo ? 'border-t-2 border-t-accent-cyan/60' : ''
                 }`}
               >
                 <div>
-                  <div className="flex items-center justify-between gap-2 mb-3">
+                  <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
                     <span className="font-mono text-[11px] uppercase tracking-wider text-accent-cyan truncate">
                       {project.subtitle}
                     </span>
@@ -201,20 +201,20 @@ export default function Projects() {
                   </div>
                 </div>
 
-                <div className="mt-6 pt-4 border-t border-white/[0.06] flex flex-wrap items-center gap-3">
+                <div className="mt-6 pt-4 border-t border-white/[0.06] flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 sm:gap-3">
                   {project.liveDemo ? (
                     <a
                       href={project.liveDemo}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="btn-primary !py-2 !px-3.5 !text-xs flex-1 min-w-[140px]"
+                      className="btn-primary !py-2.5 sm:!py-2 !px-3.5 !text-xs w-full sm:flex-1"
                     >
                       Live Demo <HiArrowUpRight className="shrink-0" />
                     </a>
                   ) : (
                     <span
                       aria-disabled="true"
-                      className="btn-secondary !py-2 !px-3.5 !text-xs flex-1 min-w-[140px] opacity-50 cursor-not-allowed pointer-events-none"
+                      className="btn-secondary !py-2.5 sm:!py-2 !px-3.5 !text-xs w-full sm:flex-1 opacity-50 cursor-not-allowed pointer-events-none"
                     >
                       Demo Unavailable
                     </span>
@@ -223,7 +223,7 @@ export default function Projects() {
                     href={project.github}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="btn-secondary !py-2 !px-3.5 !text-xs flex-1 min-w-[140px]"
+                    className="btn-secondary !py-2.5 sm:!py-2 !px-3.5 !text-xs w-full sm:flex-1"
                   >
                     <FaGithub className="shrink-0" /> GitHub Repository
                     <HiArrowUpRight className="shrink-0" />

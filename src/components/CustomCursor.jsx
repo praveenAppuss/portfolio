@@ -1,10 +1,12 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { motion, useMotionValue, useSpring } from 'framer-motion'
 
 export default function CustomCursor() {
   const [isDesktop, setIsDesktop] = useState(false)
   const [isPointer, setIsPointer] = useState(false)
   const [visible, setVisible] = useState(false)
+  const visibleRef = useRef(false)
+  const pointerRef = useRef(false)
 
   const cursorX = useMotionValue(-100)
   const cursorY = useMotionValue(-100)
@@ -12,7 +14,9 @@ export default function CustomCursor() {
   const springY = useSpring(cursorY, { stiffness: 500, damping: 40 })
 
   useEffect(() => {
-    const desktopQuery = window.matchMedia('(min-width: 1024px) and (hover: hover) and (pointer: fine)')
+    const desktopQuery = window.matchMedia(
+      '(min-width: 1024px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)'
+    )
     setIsDesktop(desktopQuery.matches)
     const handleChange = (e) => setIsDesktop(e.matches)
     desktopQuery.addEventListener('change', handleChange)
@@ -26,13 +30,22 @@ export default function CustomCursor() {
     const move = (e) => {
       cursorX.set(e.clientX - 12)
       cursorY.set(e.clientY - 12)
-      setVisible(true)
-      const target = e.target
-      setIsPointer(!!target.closest('a, button, [role="button"], input, textarea'))
+      if (!visibleRef.current) {
+        visibleRef.current = true
+        setVisible(true)
+      }
+      const nextPointer = !!e.target?.closest?.('a, button, [role="button"], input, textarea')
+      if (nextPointer !== pointerRef.current) {
+        pointerRef.current = nextPointer
+        setIsPointer(nextPointer)
+      }
     }
-    const leave = () => setVisible(false)
+    const leave = () => {
+      visibleRef.current = false
+      setVisible(false)
+    }
 
-    window.addEventListener('mousemove', move)
+    window.addEventListener('mousemove', move, { passive: true })
     document.addEventListener('mouseleave', leave)
     return () => {
       window.removeEventListener('mousemove', move)
