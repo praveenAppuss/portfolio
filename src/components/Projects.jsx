@@ -48,11 +48,11 @@ export default function Projects() {
           <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
             <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-medium bg-accent-cyan/10 text-accent-cyan border border-accent-cyan/25">
               <span className="w-1.5 h-1.5 rounded-full bg-accent-cyan shrink-0" />
-              Main / Primary Project
+              Featured Full-Stack Project
             </span>
             <div className="flex items-center gap-1.5 font-mono text-xs text-ink-400">
               <HiOutlineCodeBracket className="text-accent-cyan text-base shrink-0" />
-              <span>Full-Stack E-Commerce</span>
+              <span>Django &amp; PostgreSQL E-Commerce</span>
             </div>
           </div>
 
@@ -98,7 +98,7 @@ export default function Projects() {
             <a
               href={mainProject.github}
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               className="btn-primary w-full sm:w-auto"
             >
               <FaGithub className="text-base shrink-0" /> GitHub Repository
@@ -108,7 +108,7 @@ export default function Projects() {
               <a
                 href={mainProject.liveDemo}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="btn-secondary w-full sm:w-auto"
               >
                 Live Demo <HiArrowUpRight className="shrink-0" />
@@ -131,14 +131,14 @@ export default function Projects() {
             viewport={{ once: true, margin: '-60px' }}
             transition={{ duration: prefersReducedMotion ? 0 : 0.4 }}
           >
-            <span className="section-eyebrow">Practice Builds</span>
-            <h2 className="section-title">Mini Projects</h2>
+            <span className="section-eyebrow">Projects &amp; Builds</span>
+            <h2 className="section-title">Web &amp; Practice Projects</h2>
             <p className="section-subtitle">
-              Smaller full-stack and frontend projects built to practice specific concepts, authentication flows, and UI techniques.
+              Full-stack and frontend applications built with React, Django REST Framework, Firebase, and modern browser APIs.
             </p>
           </motion.div>
 
-          <div className="mt-8 sm:mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div className="mt-8 sm:mt-10 grid grid-cols-1 md:grid-cols-2 gap-6">
             {miniProjects.map((project, idx) => (
               <motion.article
                 key={project.id}
@@ -146,14 +146,24 @@ export default function Projects() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-40px' }}
                 transition={{ duration: prefersReducedMotion ? 0 : 0.35, delay: prefersReducedMotion ? 0 : idx * 0.05 }}
-                className="card flex flex-col justify-between"
+                className={`card flex flex-col justify-between hover:border-accent-cyan/35 ${
+                  project.liveDemo ? 'border-t-2 border-t-accent-cyan/60' : ''
+                }`}
               >
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-3">
                     <span className="font-mono text-[11px] uppercase tracking-wider text-accent-cyan truncate">
                       {project.subtitle}
                     </span>
-                    <span className="text-[11px] font-mono text-ink-500 shrink-0">Mini Project</span>
+                    <span
+                      className={`text-[11px] font-mono px-2 py-0.5 rounded-full border shrink-0 ${
+                        project.liveDemo
+                          ? 'bg-emerald-500/10 text-emerald-300 border-emerald-500/25'
+                          : 'bg-base-900/80 text-ink-400 border-white/[0.08]'
+                      }`}
+                    >
+                      {project.badge || 'Project'}
+                    </span>
                   </div>
 
                   <h3 className="font-display text-lg sm:text-xl font-semibold text-ink-100">
@@ -164,55 +174,60 @@ export default function Projects() {
                     {project.description}
                   </p>
 
-                  <div className="mt-4">
-                    <p className="font-mono text-[11px] text-ink-400 uppercase tracking-wider mb-2">
-                      Key Highlights
+                  <div className="mt-4 pt-4 border-t border-white/[0.06]">
+                    <p className="font-mono text-[11px] text-ink-400 uppercase tracking-wider mb-2.5">
+                      Key Features
                     </p>
-                    <ul className="space-y-1.5">
-                      {project.features.slice(0, 5).map((f) => (
-                        <li key={f} className="flex items-center gap-2 text-xs text-ink-300">
-                          <span className="w-1 h-1 rounded-full bg-accent-cyan/80 shrink-0" />
+                    <ul
+                      className={`grid gap-x-4 gap-y-1.5 ${
+                        project.features.length > 6 ? 'grid-cols-1 sm:grid-cols-2' : 'grid-cols-1'
+                      }`}
+                    >
+                      {project.features.map((f) => (
+                        <li key={f} className="flex items-start gap-2 text-xs text-ink-300 leading-snug">
+                          <span className="w-1 h-1 rounded-full bg-accent-cyan/80 shrink-0 mt-1.5" />
                           <span>{f}</span>
                         </li>
                       ))}
                     </ul>
                   </div>
 
-                  <div className="mt-4 flex flex-wrap gap-1.5">
+                  <div className="mt-5 flex flex-wrap gap-1.5">
                     {project.tech.map((t) => (
-                      <span key={t} className="pill-tag !text-[10px] !px-2 !py-0.5">
+                      <span key={t} className="pill-tag !text-[11px] !px-2.5 !py-0.5">
                         {t}
                       </span>
                     ))}
                   </div>
                 </div>
 
-                <div className="mt-6 pt-4 border-t border-white/[0.06] flex items-center gap-2.5">
-                  <a
-                    href={project.github}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="btn-secondary !py-2 !px-3 !text-xs flex-1"
-                  >
-                    <FaGithub className="shrink-0" /> GitHub
-                  </a>
+                <div className="mt-6 pt-4 border-t border-white/[0.06] flex flex-wrap items-center gap-3">
                   {project.liveDemo ? (
                     <a
                       href={project.liveDemo}
                       target="_blank"
-                      rel="noreferrer"
-                      className="btn-secondary !py-2 !px-3 !text-xs flex-1"
+                      rel="noopener noreferrer"
+                      className="btn-primary !py-2 !px-3.5 !text-xs flex-1 min-w-[140px]"
                     >
                       Live Demo <HiArrowUpRight className="shrink-0" />
                     </a>
                   ) : (
                     <span
                       aria-disabled="true"
-                      className="btn-secondary !py-2 !px-3 !text-xs flex-1 opacity-50 cursor-not-allowed pointer-events-none"
+                      className="btn-secondary !py-2 !px-3.5 !text-xs flex-1 min-w-[140px] opacity-50 cursor-not-allowed pointer-events-none"
                     >
                       Demo Unavailable
                     </span>
                   )}
+                  <a
+                    href={project.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-secondary !py-2 !px-3.5 !text-xs flex-1 min-w-[140px]"
+                  >
+                    <FaGithub className="shrink-0" /> GitHub Repository
+                    <HiArrowUpRight className="shrink-0" />
+                  </a>
                 </div>
               </motion.article>
             ))}

@@ -38,10 +38,10 @@ export const about = {
 }
 
 export const skills = {
-  Frontend: ['HTML5', 'CSS3', 'JavaScript', 'React', 'Redux Toolkit', 'Tailwind CSS', 'Bootstrap'],
+  Frontend: ['React', 'JavaScript', 'HTML', 'CSS', 'Redux Toolkit', 'Tailwind CSS', 'Bootstrap'],
   Backend: ['Python', 'Django', 'Django REST Framework', 'REST APIs', 'JWT Authentication'],
   Database: ['PostgreSQL', 'MySQL', 'MongoDB', 'SQLite'],
-  Tools: ['Git', 'GitHub', 'Postman', 'VS Code', 'Figma'],
+  Tools: ['Git', 'GitHub', 'Postman', 'Figma', 'VS Code'],
 }
 
 export const mainProject = {
@@ -49,17 +49,16 @@ export const mainProject = {
   title: 'CycleKart — Full Stack E-commerce Platform',
   subtitle: 'Primary Featured Project',
   description:
-    'CycleKart is a full-stack e-commerce platform developed using Django and PostgreSQL, with a responsive Tailwind CSS frontend. The project includes customer shopping features, payment integration, offers, wallet management, order management, inventory management, and admin management tools.',
+    'CycleKart is a Django and PostgreSQL e-commerce platform with a responsive Tailwind CSS frontend. It covers customer authentication and OTP signup, product and category management, cart and checkout, Razorpay integration, coupons and offers, order management, inventory management, and an admin dashboard.',
   categories: [
     {
       name: 'User Features',
       items: [
-        'User registration and login',
+        'User authentication (Registration & Login)',
         'OTP signup',
         'Google authentication',
         'Forgot password',
-        'Product listing & details',
-        'Product search & filtering',
+        'Product listing, search & filtering',
         'Product variants',
         'Wishlist & Shopping cart',
         'Checkout & Address management',
@@ -69,7 +68,7 @@ export const mainProject = {
     {
       name: 'Payment & Wallet',
       items: [
-        'Razorpay payment integration',
+        'Razorpay integration',
         'Cash on Delivery',
         'Wallet payment',
         'Refund to wallet',
@@ -78,46 +77,67 @@ export const mainProject = {
     {
       name: 'Sales & Discounts',
       items: [
-        'Coupons',
-        'Offers & Discounts',
+        'Coupons and offers',
         'Product & category offers',
+        'Checkout discount validation',
       ],
     },
     {
       name: 'Admin Features',
       items: [
-        'User management (Block/Unblock)',
-        'Category & Product management',
+        'Admin dashboard & Sales reports',
+        'Product and category management',
         'Product images & variants',
         'Inventory management',
-        'Order & Coupon management',
-        'Offer & Wallet management',
-        'Sales reports & Dashboard analytics',
+        'Order management',
+        'Coupon, offer & wallet management',
+        'User management (Block/Unblock)',
       ],
     },
   ],
-  tech: ['Python', 'Django', 'PostgreSQL', 'HTML5', 'CSS3', 'JavaScript', 'Tailwind CSS', 'Razorpay'],
+  tech: ['Python', 'Django', 'PostgreSQL', 'HTML', 'CSS', 'JavaScript', 'Tailwind CSS', 'Razorpay'],
   liveDemo: null,
   github: 'https://github.com/praveenAppuss/cyclekart',
 }
 
 export const miniProjects = [
   {
+    id: 'reflex',
+    title: 'REFLEX – Reaction Time Challenge',
+    subtitle: 'Browser Reaction Game',
+    badge: 'Live Deployed',
+    description:
+      'A browser-based reaction-time game built using React and Vite. Players complete a five-round challenge, measure reaction speed, track personal bests and review their game history.',
+    features: [
+      'Five-round reaction challenge',
+      'Random waiting time',
+      'False-start detection',
+      'Reaction-time measurement in milliseconds',
+      'Average and best reaction scores',
+      'Persistent statistics using localStorage',
+      'Keyboard and touch controls',
+      'Sound effects',
+      'Share results on X',
+      'Responsive design',
+    ],
+    tech: ['React', 'Vite', 'JavaScript', 'CSS', 'localStorage'],
+    liveDemo: 'https://reflex-game.mppraveen7312.workers.dev/',
+    github: 'https://github.com/praveenAppuss/reflex-game',
+  },
+  {
     id: 'user-management',
     title: 'User Management System',
     subtitle: 'Authentication & Profile Management',
+    badge: 'Full-Stack App',
     description:
-      'A full-stack user management application built with Django REST Framework and React to practice JWT authentication, state management, profile management, and admin CRUD operations.',
+      'A full-stack user management application built with Django REST Framework, React, Redux Toolkit, and PostgreSQL featuring JWT access/refresh authentication, user profiles, and admin CRUD controls.',
     features: [
-      'JWT authentication',
-      'Access and refresh tokens',
-      'Redux Toolkit & Async Thunks',
-      'Axios interceptors',
-      'Protected routes',
-      'User registration & login',
-      'Profile management & Image upload',
-      'Admin user management & CRUD',
-      'PostgreSQL database',
+      'JWT authentication with access and refresh tokens',
+      'Axios interceptors & protected routes',
+      'Redux Toolkit & Async Thunks state flow',
+      'User registration, login & profile image upload',
+      'Admin user management & CRUD operations',
+      'PostgreSQL database integration',
     ],
     tech: ['React', 'Redux Toolkit', 'Django REST Framework', 'JWT', 'PostgreSQL'],
     liveDemo: null,
@@ -127,14 +147,14 @@ export const miniProjects = [
     id: 'olx-clone',
     title: 'OLX Clone',
     subtitle: 'Classifieds Marketplace App',
+    badge: 'React & Firebase',
     description:
-      'A classifieds marketplace practice application built with React and Firebase, focusing on ad creation, product listing UI, image uploading, authentication, and responsive user interaction.',
+      'A classifieds marketplace web application built with React, Firebase, and Tailwind CSS for listing products, authenticating users, uploading item images, and managing marketplace posts.',
     features: [
-      'React frontend UI',
       'Firebase Authentication',
-      'Product listing & ad UI',
+      'Product listing & marketplace ad UI',
       'Image upload integration',
-      'CRUD functionality for posts',
+      'Create, read, update & delete post flows',
       'Responsive Tailwind CSS layout',
     ],
     tech: ['React', 'Firebase', 'Tailwind CSS', 'JavaScript'],
@@ -145,14 +165,15 @@ export const miniProjects = [
     id: 'netflix-clone',
     title: 'Netflix Clone',
     subtitle: 'Frontend UI & Catalog App',
+    badge: 'Frontend UI',
     description:
-      'A responsive frontend mini project replicating the Netflix user interface, presenting movie catalogs, modal previews, and category rails.',
+      'A responsive frontend application built with React and Tailwind CSS replicating the Netflix interface with category rails, banner sliders, and trailer modal previews.',
     features: [
-      'Movie catalog display',
-      'Category banner slider',
+      'Dynamic movie catalog display',
+      'Category banner slider & rows',
       'Trailer video modal UI',
-      'Responsive design across viewports',
-      'Modern dark theme styling',
+      'Modern dark-theme styling',
+      'Responsive layout across screen sizes',
     ],
     tech: ['React', 'JavaScript', 'Tailwind CSS', 'REST API'],
     liveDemo: null,
