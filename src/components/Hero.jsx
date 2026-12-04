@@ -4,8 +4,8 @@ import { profile } from '../data/portfolioData'
 
 const codeLines = [
   { indent: 0, tokens: [{ t: 'kw', v: 'class' }, { t: 'cls', v: ' Developer' }, { t: 'pl', v: '(models.Model):' }] },
-  { indent: 1, tokens: [{ t: 'var', v: 'name' }, { t: 'pl', v: ' = ' }, { t: 'fn', v: 'CharField' }, { t: 'pl', v: '(' }, { t: 'str', v: '"Praveen MP"' }, { t: 'pl', v: ')' }] },
-  { indent: 1, tokens: [{ t: 'var', v: 'role' }, { t: 'pl', v: ' = ' }, { t: 'str', v: '"Django & React Full Stack Dev"' }] },
+  { indent: 1, tokens: [{ t: 'var', v: 'name' }, { t: 'pl', v: ' = ' }, { t: 'fn', v: 'CharField' }, { t: 'pl', v: '(' }, { t: 'str', v: `"${profile.name}"` }, { t: 'pl', v: ')' }] },
+  { indent: 1, tokens: [{ t: 'var', v: 'role' }, { t: 'pl', v: ' = ' }, { t: 'str', v: `"${profile.title}"` }] },
   { indent: 1, tokens: [{ t: 'var', v: 'stack' }, { t: 'pl', v: ' = [' }, { t: 'str', v: '"Django"' }, { t: 'pl', v: ', ' }, { t: 'str', v: '"DRF"' }, { t: 'pl', v: ', ' }, { t: 'str', v: '"React"' }, { t: 'pl', v: ', ' }, { t: 'str', v: '"PostgreSQL"' }, { t: 'pl', v: ']' }] },
   { indent: 1, tokens: [{ t: 'var', v: 'main_project' }, { t: 'pl', v: ' = ' }, { t: 'str', v: '"CycleKart"' }] },
   { indent: 0, tokens: [{ t: 'pl', v: '' }] },

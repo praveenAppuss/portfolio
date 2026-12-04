@@ -116,12 +116,23 @@ export default function Projects() {
               <FaGithub className="text-sm sm:text-base shrink-0" /> GitHub Repository
               <HiArrowUpRight className="shrink-0" />
             </a>
-            <a
-              href={mainProject.liveDemo}
-              className="btn-secondary w-full xs:w-auto justify-center !py-2.5 sm:!py-3 !px-5 sm:!px-6 !text-xs sm:!text-sm"
-            >
-              Live Demo <HiArrowUpRight className="shrink-0" />
-            </a>
+            {mainProject.liveDemo ? (
+              <a
+                href={mainProject.liveDemo}
+                target="_blank"
+                rel="noreferrer"
+                className="btn-secondary w-full xs:w-auto justify-center !py-2.5 sm:!py-3 !px-5 sm:!px-6 !text-xs sm:!text-sm"
+              >
+                Live Demo <HiArrowUpRight className="shrink-0" />
+              </a>
+            ) : (
+              <span
+                aria-disabled="true"
+                className="btn-secondary w-full xs:w-auto justify-center !py-2.5 sm:!py-3 !px-5 sm:!px-6 !text-xs sm:!text-sm opacity-50 cursor-not-allowed pointer-events-none"
+              >
+                Live Demo Unavailable
+              </span>
+            )}
           </div>
         </motion.div>
 
@@ -136,7 +147,7 @@ export default function Projects() {
             <span className="section-eyebrow">Practice builds</span>
             <h2 className="section-title">Mini Projects</h2>
             <p className="mt-2 text-ink-400 text-xs sm:text-sm max-w-xl">
-              Smaller full-stack and frontend projects created to master specific concepts, authentication flows, and UI techniques.
+              Smaller full-stack and frontend projects built to practice specific concepts, authentication flows, and UI techniques.
             </p>
           </motion.div>
 
@@ -201,12 +212,23 @@ export default function Projects() {
                   >
                     <FaGithub className="shrink-0" /> GitHub
                   </a>
-                  <a
-                    href={project.liveDemo}
-                    className="btn-secondary !py-2 !px-3 sm:!px-3.5 !text-xs flex-1 justify-center"
-                  >
-                    Live Demo <HiArrowUpRight className="shrink-0" />
-                  </a>
+                  {project.liveDemo ? (
+                    <a
+                      href={project.liveDemo}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="btn-secondary !py-2 !px-3 sm:!px-3.5 !text-xs flex-1 justify-center"
+                    >
+                      Live Demo <HiArrowUpRight className="shrink-0" />
+                    </a>
+                  ) : (
+                    <span
+                      aria-disabled="true"
+                      className="btn-secondary !py-2 !px-3 sm:!px-3.5 !text-xs flex-1 justify-center opacity-50 cursor-not-allowed pointer-events-none"
+                    >
+                      Demo Unavailable
+                    </span>
+                  )}
                 </div>
               </motion.article>
             ))}

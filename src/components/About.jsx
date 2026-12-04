@@ -1,12 +1,6 @@
 import { motion } from 'framer-motion'
 import { about } from '../data/portfolioData'
 
-const highlights = [
-  { label: 'Focus Areas', value: 'Python & Django Backend' },
-  { label: 'Frontend Stack', value: 'React · Redux Toolkit · Tailwind' },
-  { label: 'Database & Auth', value: 'PostgreSQL · JWT · REST APIs' },
-]
-
 export default function About() {
   return (
     <section id="about" className="py-12 sm:py-20">
@@ -18,7 +12,7 @@ export default function About() {
           transition={{ duration: 0.6 }}
         >
           <span className="section-eyebrow">About Me</span>
-          <h2 className="section-title">Backend-focused, frontend-capable developer.</h2>
+          <h2 className="section-title">Junior Python Full Stack Developer.</h2>
         </motion.div>
 
         <div className="mt-8 sm:mt-12 grid lg:grid-cols-5 gap-6 sm:gap-8 lg:gap-12 items-start">
@@ -59,7 +53,7 @@ export default function About() {
             transition={{ duration: 0.6, delay: 0.2 }}
             className="lg:col-span-2 grid gap-3 sm:gap-4 w-full"
           >
-            {highlights.map((h) => (
+            {about.highlights.map((h) => (
               <div key={h.label} className="card hover:shadow-glow-purple transition-shadow">
                 <p className="font-mono text-[10px] sm:text-xs text-accent-cyan uppercase tracking-wider">{h.label}</p>
                 <p className="mt-1.5 font-display text-base sm:text-lg text-ink-100 font-semibold">{h.value}</p>

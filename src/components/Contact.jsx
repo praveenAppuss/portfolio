@@ -84,7 +84,7 @@ export default function Contact() {
         from_email: values.email,
         subject: values.subject,
         message: values.message,
-        to_email: 'praveenmp315@gmail.com',
+        to_email: profile.email,
       }
 
       await emailjs.send(serviceId, templateId, templateParams, publicKey)
@@ -135,7 +135,7 @@ export default function Contact() {
             className="lg:col-span-2 space-y-3 sm:space-y-4"
           >
             <p className="text-ink-400 text-xs sm:text-sm leading-relaxed mb-3 sm:mb-4">
-              I am open to full-time developer roles, junior positions, and freelance projects. Direct messages will be sent to <span className="text-ink-200 font-mono text-[11px] sm:text-xs bg-white/[0.05] px-2 py-0.5 rounded break-all">praveenmp315@gmail.com</span>.
+              I am open to full-time developer roles, junior positions, and freelance projects. Direct messages will be sent to <span className="text-ink-200 font-mono text-[11px] sm:text-xs bg-white/[0.05] px-2 py-0.5 rounded break-all">{profile.email}</span>.
             </p>
 
             {contactLinks.map(({ icon: Icon, label, href }) => {
@@ -292,7 +292,7 @@ export default function Contact() {
                 <div>
                   <p className="font-semibold">Message sent successfully!</p>
                   <p className="text-[11px] sm:text-xs text-emerald-300/80 mt-0.5">
-                    Thank you for reaching out. Your message has been delivered to praveenmp315@gmail.com.
+                    Thank you for reaching out. Your message has been delivered to {profile.email}.
                   </p>
                 </div>
               </motion.div>
