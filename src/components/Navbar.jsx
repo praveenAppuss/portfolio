@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
 import { HiBars3, HiXMark, HiOutlineDocumentArrowDown } from 'react-icons/hi2'
+import { useResumeAvailable } from '../hooks/useResumeAvailable'
 
 const navLinks = [
   { id: 'hero', label: 'Home', href: '#hero' },
@@ -15,29 +16,11 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
   const [activeId, setActiveId] = useState('hero')
-  const [hasResume, setHasResume] = useState(true)
+  const hasResume = useResumeAvailable()
 
   const headerRef = useRef(null)
   const menuButtonRef = useRef(null)
   const prefersReducedMotion = useReducedMotion()
-
-  useEffect(() => {
-    let cancelled = false
-    fetch('/resume.pdf', { method: 'HEAD' })
-      .then((res) => {
-        if (cancelled) return
-        const contentType = res.headers.get('content-type') || ''
-        if (!res.ok || (contentType && !contentType.includes('pdf') && !contentType.includes('octet-stream'))) {
-          setHasResume(false)
-        }
-      })
-      .catch(() => {
-        if (!cancelled) setHasResume(false)
-      })
-    return () => {
-      cancelled = true
-    }
-  }, [])
 
   useEffect(() => {
     const onScroll = () => {

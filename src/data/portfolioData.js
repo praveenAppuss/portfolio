@@ -2,7 +2,10 @@ export const profile = {
   name: 'Praveen MP',
   title: 'Python Full Stack Developer',
   intro:
-    'I am a junior full-stack developer focused on building practical web applications using Python, Django, Django REST Framework, React and modern web technologies. I enjoy developing useful applications, solving problems and continuously improving my development skills.',
+    'I build practical web applications using Python, Django, Django REST Framework and React.',
+  tagline:
+    'I enjoy turning ideas into useful, responsive and reliable applications.',
+  availability: 'Open to Junior Full Stack Developer Roles',
   email: 'praveenmp315@gmail.com',
   linkedin: 'https://www.linkedin.com/in/pravenmp',
   github: 'https://github.com/praveenAppuss',
@@ -11,8 +14,9 @@ export const profile = {
 
 export const about = {
   paragraphs: [
-    'I hold a Diploma in Computer Engineering and am currently developing my skills through the Brototype Python Full Stack Development program. My learning areas include Python, Django, PostgreSQL, React, JavaScript, DSA, and full-stack application development.',
-    'Through my projects, I have built full-stack web applications using Django, Django REST Framework, React, Redux Toolkit, JWT authentication, and Razorpay payment integration. I focus on writing clean, maintainable code, implementing secure authentication flows, and creating responsive user interfaces as I grow as a developer.',
+    'My software development journey began with a Diploma in Computer Engineering, where I built a strong foundation in programming and core computing concepts. I am currently expanding my practical engineering skills through the Brototype Python Full Stack Development program.',
+    'On the backend, I focus on Python and Django development, designing relational databases with PostgreSQL, building clean REST APIs using Django REST Framework, and implementing secure authentication flows. On the frontend, I build responsive, structured interfaces with React, JavaScript, Redux Toolkit, and Tailwind CSS.',
+    'Through hands-on development, I have gained experience building complete projects such as CycleKart and REFLEX. I am driven by solving real problems through clean code and continuously improving my software development skills.',
   ],
   techList: [
     'Python',

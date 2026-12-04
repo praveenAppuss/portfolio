@@ -14,7 +14,7 @@ export default function About() {
           transition={{ duration: prefersReducedMotion ? 0 : 0.4 }}
         >
           <span className="section-eyebrow">About Me</span>
-          <h2 className="section-title">Junior Python Full Stack Developer.</h2>
+          <h2 className="section-title">A practical approach to full-stack development.</h2>
         </motion.div>
 
         <div className="mt-8 sm:mt-10 grid lg:grid-cols-12 gap-8 lg:gap-10 items-start">
@@ -23,10 +23,10 @@ export default function About() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-60px' }}
             transition={{ duration: prefersReducedMotion ? 0 : 0.4, delay: prefersReducedMotion ? 0 : 0.05 }}
-            className="lg:col-span-7 space-y-5"
+            className="lg:col-span-7 space-y-5 max-w-prose"
           >
             {about.paragraphs.map((p, i) => (
-              <p key={i} className="text-ink-300/90 leading-relaxed text-sm sm:text-base">
+              <p key={i} className="text-ink-300 leading-[1.75] text-sm sm:text-base">
                 {p}
               </p>
             ))}

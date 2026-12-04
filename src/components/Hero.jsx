@@ -1,16 +1,24 @@
 import { motion, useReducedMotion } from 'framer-motion'
-import { HiArrowDown, HiOutlineEnvelope, HiOutlineDocumentArrowDown } from 'react-icons/hi2'
+import {
+  HiArrowDown,
+  HiArrowUpRight,
+  HiOutlineEnvelope,
+  HiOutlineDocumentArrowDown,
+  HiOutlineMapPin,
+} from 'react-icons/hi2'
+import { FaGithub, FaLinkedin } from 'react-icons/fa6'
 import { profile } from '../data/portfolioData'
+import { useResumeAvailable } from '../hooks/useResumeAvailable'
 
 const codeLines = [
   { indent: 0, tokens: [{ t: 'kw', v: 'class' }, { t: 'cls', v: ' Developer' }, { t: 'pl', v: '(models.Model):' }] },
   { indent: 1, tokens: [{ t: 'var', v: 'name' }, { t: 'pl', v: ' = ' }, { t: 'fn', v: 'CharField' }, { t: 'pl', v: '(' }, { t: 'str', v: `"${profile.name}"` }, { t: 'pl', v: ')' }] },
   { indent: 1, tokens: [{ t: 'var', v: 'role' }, { t: 'pl', v: ' = ' }, { t: 'str', v: `"${profile.title}"` }] },
   { indent: 1, tokens: [{ t: 'var', v: 'stack' }, { t: 'pl', v: ' = [' }, { t: 'str', v: '"Django"' }, { t: 'pl', v: ', ' }, { t: 'str', v: '"DRF"' }, { t: 'pl', v: ', ' }, { t: 'str', v: '"React"' }, { t: 'pl', v: ', ' }, { t: 'str', v: '"PostgreSQL"' }, { t: 'pl', v: ']' }] },
-  { indent: 1, tokens: [{ t: 'var', v: 'main_project' }, { t: 'pl', v: ' = ' }, { t: 'str', v: '"CycleKart"' }] },
+  { indent: 1, tokens: [{ t: 'var', v: 'projects' }, { t: 'pl', v: ' = [' }, { t: 'str', v: '"CycleKart"' }, { t: 'pl', v: ', ' }, { t: 'str', v: '"REFLEX"' }, { t: 'pl', v: ']' }] },
   { indent: 0, tokens: [{ t: 'pl', v: '' }] },
   { indent: 0, tokens: [{ t: 'kw', v: 'def' }, { t: 'fn', v: ' build_app' }, { t: 'pl', v: '(self):' }] },
-  { indent: 1, tokens: [{ t: 'kw', v: 'return' }, { t: 'fn', v: ' DjangoBackend' }, { t: 'pl', v: '().' }, { t: 'fn', v: 'connect' }, { t: 'pl', v: '(' }, { t: 'fn', v: 'ReactFrontend' }, { t: 'pl', v: '())' }] },
+  { indent: 1, tokens: [{ t: 'kw', v: 'return' }, { t: 'fn', v: ' DjangoAPI' }, { t: 'pl', v: '().' }, { t: 'fn', v: 'connect' }, { t: 'pl', v: '(' }, { t: 'fn', v: 'ReactUI' }, { t: 'pl', v: '())' }] },
 ]
 
 const tokenColor = {
@@ -23,7 +31,18 @@ const tokenColor = {
 }
 
 export default function Hero() {
+  const hasResume = useResumeAvailable()
   const prefersReducedMotion = useReducedMotion()
+
+  const scrollToSection = (e, id) => {
+    e.preventDefault()
+    const target = document.getElementById(id)
+    if (!target) return
+    target.scrollIntoView({
+      behavior: prefersReducedMotion ? 'auto' : 'smooth',
+      block: 'start',
+    })
+  }
 
   return (
     <section
@@ -32,51 +51,96 @@ export default function Hero() {
     >
       <div className="container-shell grid lg:grid-cols-12 gap-10 lg:gap-12 items-center relative z-10">
         <motion.div
-          initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
+          initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: prefersReducedMotion ? 0 : 0.45, ease: 'easeOut' }}
           className="lg:col-span-7"
         >
-          <span className="inline-flex items-center gap-2 rounded-full bg-base-800 border border-white/[0.08] px-3 py-1 font-mono text-[11px] sm:text-xs text-ink-300">
-            <span className="w-1.5 h-1.5 rounded-full bg-accent-cyan shrink-0" />
-            Available for Full Stack & Developer Roles
-          </span>
+          {profile.availability && (
+            <span className="inline-flex items-center gap-2 rounded-full bg-base-800 border border-white/[0.08] px-3 py-1 font-mono text-[11px] sm:text-xs text-ink-300">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0" />
+              {profile.availability}
+            </span>
+          )}
 
-          <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold leading-[1.15] mt-5 text-ink-100 tracking-tight">
-            Hi, I&apos;m {profile.name} —{' '}
-            <span className="block sm:inline text-accent-cyan mt-1 sm:mt-0">{profile.title}</span>
+          <h1 className="font-display text-3xl sm:text-5xl lg:text-[3.25rem] font-bold leading-[1.12] mt-5 text-ink-100 tracking-tight">
+            Hello, I&apos;m {profile.name}.
           </h1>
 
-          <p className="mt-5 text-ink-400 text-sm sm:text-base lg:text-lg leading-relaxed max-w-2xl">
+          <p className="font-display text-xl sm:text-2xl lg:text-[1.75rem] font-semibold text-accent-cyan mt-2.5 tracking-tight">
+            {profile.title}
+          </p>
+
+          <p className="mt-5 text-ink-200 text-base sm:text-lg leading-relaxed max-w-2xl">
             {profile.intro}
+          </p>
+          <p className="mt-2.5 text-ink-400 text-sm sm:text-base leading-relaxed max-w-2xl">
+            {profile.tagline}
           </p>
 
           <div className="mt-8 flex flex-wrap gap-3 items-center">
-            <a href="#cyclekart" className="btn-primary">
-              View My Project
+            <a
+              href="#projects"
+              onClick={(e) => scrollToSection(e, 'projects')}
+              className="btn-primary"
+            >
+              View My Projects
               <HiArrowDown className="shrink-0" />
             </a>
-            <a href="#contact" className="btn-secondary">
+            <a
+              href="#contact"
+              onClick={(e) => scrollToSection(e, 'contact')}
+              className="btn-secondary"
+            >
               <HiOutlineEnvelope className="shrink-0" />
               Contact Me
             </a>
+            {hasResume && (
+              <a
+                href="/resume.pdf"
+                download="Praveen_MP_Resume.pdf"
+                target="_blank"
+                rel="noreferrer"
+                className="btn-secondary border-accent-cyan/30 hover:border-accent-cyan/60"
+              >
+                <HiOutlineDocumentArrowDown className="text-accent-cyan text-base shrink-0" />
+                Download Resume
+              </a>
+            )}
+          </div>
+
+          <div className="mt-7 pt-5 border-t border-white/[0.08] flex flex-wrap items-center gap-x-6 gap-y-3 text-xs sm:text-sm text-ink-400">
             <a
-              href="/resume.pdf"
-              download="Praveen_MP_Resume.pdf"
+              href={profile.github}
               target="_blank"
               rel="noreferrer"
-              className="btn-secondary border-accent-cyan/30 hover:border-accent-cyan/60"
+              className="inline-flex items-center gap-2 text-ink-300 hover:text-accent-cyan transition-colors rounded-md px-1 py-0.5 focus-ring"
             >
-              <HiOutlineDocumentArrowDown className="text-accent-cyan text-base shrink-0" />
-              Download Resume
+              <FaGithub className="text-base shrink-0" />
+              <span>GitHub</span>
+              <HiArrowUpRight className="text-xs opacity-70 shrink-0" />
             </a>
+            <a
+              href={profile.linkedin}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-2 text-ink-300 hover:text-accent-cyan transition-colors rounded-md px-1 py-0.5 focus-ring"
+            >
+              <FaLinkedin className="text-base shrink-0" />
+              <span>LinkedIn</span>
+              <HiArrowUpRight className="text-xs opacity-70 shrink-0" />
+            </a>
+            <span className="inline-flex items-center gap-1.5 text-ink-400">
+              <HiOutlineMapPin className="text-accent-cyan text-sm shrink-0" />
+              <span>{profile.location}</span>
+            </span>
           </div>
         </motion.div>
 
         <motion.div
-          initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
+          initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: prefersReducedMotion ? 0 : 0.45, delay: prefersReducedMotion ? 0 : 0.1, ease: 'easeOut' }}
+          transition={{ duration: prefersReducedMotion ? 0 : 0.45, delay: prefersReducedMotion ? 0 : 0.08, ease: 'easeOut' }}
           className="lg:col-span-5 w-full max-w-lg lg:max-w-none mx-auto"
         >
           <div className="rounded-2xl bg-base-800/95 border border-white/[0.08] shadow-card overflow-hidden">
