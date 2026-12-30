@@ -1,3 +1,6 @@
+import { useState } from 'react'
+import { useReducedMotion } from 'framer-motion'
+
 // Deterministic particle presets so renders stay pure and lightweight.
 const TWINKLE_STARS = [
   { id: 's1', top: '7%', left: '11%', size: 2, gold: false, delay: '0s', duration: '3.8s' },
@@ -36,6 +39,11 @@ const SNOW_PARTICLES = [
  * Uses pointer-events: none and subtle opacity so page readability and interactions stay unaffected.
  */
 export default function FestiveOverlay() {
+  // Primary: /public/santa.webm (VP9 with alpha), fallback: /public/santa.gif, or null if absent.
+  const [mediaMode, setMediaMode] = useState('video')
+  const [mediaReady, setMediaReady] = useState(false)
+  const prefersReducedMotion = useReducedMotion()
+
   return (
     <>
       <div
@@ -155,90 +163,54 @@ export default function FestiveOverlay() {
       </div>
 
       {/*
-        Fixed bottom-right waving Santa corner badge.
-        Positioned just above BackToTop (bottom-6 right-6) so they never overlap on scroll,
-        and scaled down on narrow mobile viewports so it stays unobtrusive.
-
-        To swap in a custom transparent .gif, .apng, or Lottie player later, replace the <svg> below with:
-          <img src="/images/waving-santa.apng" alt="" className="w-full h-full object-contain" />
-        or your <Lottie animationData={santaAnimation} loop /> component.
+        Fixed bottom-right live-action Santa cutout overlay (transparent WebM primary, GIF fallback).
+        Drop your transparent VP9 WebM at public/santa.webm or animated GIF at public/santa.gif
+        (see public/santa-README.md for encoding notes).
       */}
-      <div
-        aria-hidden="true"
-        className="fixed bottom-[4.75rem] right-3 sm:bottom-20 sm:right-5 w-11 h-11 sm:w-16 sm:h-16 pointer-events-none z-[45] select-none opacity-80 sm:opacity-90"
-      >
-        <div className="festive-santa-bob w-full h-full">
-          <svg
-            viewBox="0 0 80 80"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-            className="w-full h-full drop-shadow-[0_6px_14px_rgba(0,0,0,0.45)]"
-          >
-            {/* Waving left arm */}
-            <g className="festive-santa-arm">
-              <path
-                d="M24 46 C17 41, 13 33, 15 26"
-                stroke="#DC2626"
-                strokeWidth="7"
-                strokeLinecap="round"
+      {!prefersReducedMotion && mediaMode !== 'none' && (
+        <div
+          aria-hidden="true"
+          className={`festive-live-santa fixed bottom-0 right-4 pointer-events-none z-40 select-none transition-opacity duration-300 ${
+            mediaReady ? 'opacity-100' : 'opacity-0'
+          }`}
+        >
+          {mediaMode === 'video' ? (
+            <video
+              autoPlay
+              loop
+              muted
+              playsInline
+              onLoadedData={() => setMediaReady(true)}
+              onError={() => {
+                setMediaReady(false)
+                setMediaMode('gif')
+              }}
+              className="h-full w-auto object-contain object-right-bottom drop-shadow-[0_10px_24px_rgba(0,0,0,0.6)]"
+            >
+              <source
+                src="/santa.webm"
+                type="video/webm"
+                onError={() => {
+                  setMediaReady(false)
+                  setMediaMode('gif')
+                }}
               />
-              <circle cx="15" cy="25" r="4" fill="#F8FAFC" />
-              <circle cx="14.5" cy="22.5" r="3.2" fill="#FDE68A" fillOpacity="0.9" />
-            </g>
-
-            {/* Right arm resting */}
-            <path
-              d="M55 46 C61 50, 63 56, 60 61"
-              stroke="#B91C1C"
-              strokeWidth="6.5"
-              strokeLinecap="round"
+            </video>
+          ) : (
+            <img
+              src="/santa.gif"
+              alt=""
+              aria-hidden="true"
+              onLoad={() => setMediaReady(true)}
+              onError={() => {
+                setMediaReady(false)
+                setMediaMode('none')
+              }}
+              className="h-full w-auto object-contain object-right-bottom drop-shadow-[0_10px_24px_rgba(0,0,0,0.6)]"
             />
-            <circle cx="59.5" cy="61.5" r="3.6" fill="#F8FAFC" />
-
-            {/* Coat torso */}
-            <path
-              d="M22 68 C22 52, 28 43, 40 43 C52 43, 58 52, 58 68 Z"
-              fill="#DC2626"
-            />
-            {/* Coat center trim & belt */}
-            <rect x="37.5" y="45" width="5" height="23" rx="2" fill="#F8FAFC" />
-            <rect x="23" y="57" width="34" height="5" rx="2.5" fill="#1E293B" />
-            <rect x="36.5" y="56.5" width="7" height="6" rx="1.2" stroke="#FDE68A" strokeWidth="1.5" fill="#0F172A" />
-            {/* Bottom coat fur trim */}
-            <rect x="20" y="66" width="40" height="5.5" rx="2.75" fill="#F8FAFC" />
-
-            {/* Head & face */}
-            <circle cx="40" cy="30" r="11.5" fill="#FED7AA" />
-            {/* Eyes & rosy cheeks */}
-            <circle cx="35.8" cy="29" r="1.4" fill="#0F172A" />
-            <circle cx="44.2" cy="29" r="1.4" fill="#0F172A" />
-            <circle cx="33" cy="32" r="2" fill="#FDA4AF" fillOpacity="0.65" />
-            <circle cx="47" cy="32" r="2" fill="#FDA4AF" fillOpacity="0.65" />
-            {/* Nose */}
-            <circle cx="40" cy="31.2" r="1.8" fill="#FB7185" />
-
-            {/* Fluffy beard & mustache */}
-            <path
-              d="M28.5 31 C28.5 41.5, 33.5 47.5, 40 47.5 C46.5 47.5, 51.5 41.5, 51.5 31 C48.5 34.5, 44.5 35.5, 40 35.5 C35.5 35.5, 31.5 34.5, 28.5 31 Z"
-              fill="#F8FAFC"
-            />
-            <path
-              d="M32 34.5 C34.5 32.5, 38 33, 40 34.5 C42 33, 45.5 32.5, 48 34.5"
-              stroke="#E2E8F0"
-              strokeWidth="1.4"
-              strokeLinecap="round"
-            />
-
-            {/* Santa hat */}
-            <path
-              d="M28 24 C29 14, 37 10, 48 12 C53 13, 56 17, 57 22 L49 23 C45 19, 36 19, 28 24 Z"
-              fill="#DC2626"
-            />
-            <rect x="27" y="21.5" width="26" height="5" rx="2.5" fill="#F8FAFC" />
-            <circle cx="57" cy="22" r="3.4" fill="#F8FAFC" />
-          </svg>
+          )}
         </div>
-      </div>
+      )}
     </>
   )
 }

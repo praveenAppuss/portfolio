@@ -265,43 +265,21 @@ body {
   will-change: transform, opacity;
 }
 
-/* Waving Santa corner badge: GPU-accelerated bob & arm wave */
-@keyframes festive-santa-bob {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0);
-  }
-  50% {
-    transform: translate3d(0, -3px, 0);
+/* Bottom-right live-action Santa cutout sizing */
+.festive-live-santa {
+  height: 100px;
+}
+
+@media (min-width: 640px) {
+  .festive-live-santa {
+    height: 155px;
   }
 }
 
-@keyframes festive-santa-wave {
-  0%,
-  100% {
-    transform: rotate(0deg);
+@media (max-width: 379px) {
+  .festive-live-santa {
+    display: none;
   }
-  25% {
-    transform: rotate(-14deg);
-  }
-  50% {
-    transform: rotate(6deg);
-  }
-  75% {
-    transform: rotate(-10deg);
-  }
-}
-
-.festive-santa-bob {
-  animation: festive-santa-bob 3.4s ease-in-out infinite;
-  will-change: transform;
-}
-
-.festive-santa-arm {
-  transform-box: fill-box;
-  transform-origin: 85% 90%;
-  animation: festive-santa-wave 2.2s ease-in-out infinite;
-  will-change: transform;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -309,17 +287,16 @@ body {
   .festive-flake,
   .festive-shooting-star,
   .festive-sparkle-flash,
-  .festive-sleigh-track,
-  .festive-santa-bob,
-  .festive-santa-arm {
+  .festive-sleigh-track {
     animation: none !important;
   }
 
   .festive-flake,
   .festive-shooting-star,
   .festive-sparkle-flash,
-  .festive-sleigh-track {
-    display: none;
+  .festive-sleigh-track,
+  .festive-live-santa {
+    display: none !important;
   }
 
   .festive-star {
