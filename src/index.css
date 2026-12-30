@@ -234,3 +234,33 @@ body {
   animation: festive-sparkle-flash 11s ease-in-out 4s infinite;
   will-change: transform, opacity;
 }
+
+/* Santa sleigh & reindeer header flyover: ~6s glide across, ~9s pause between passes */
+@keyframes festive-sleigh-flyover {
+  0% {
+    opacity: 0;
+    transform: translate3d(-220px, 4px, 0);
+  }
+  4% {
+    opacity: 1;
+    transform: translate3d(-140px, 2px, 0);
+  }
+  20% {
+    opacity: 1;
+    transform: translate3d(50vw, -4px, 0);
+  }
+  38% {
+    opacity: 1;
+    transform: translate3d(calc(100vw + 40px), 1px, 0);
+  }
+  41%,
+  100% {
+    opacity: 0;
+    transform: translate3d(calc(100vw + 240px), 0, 0);
+  }
+}
+
+.festive-sleigh-track {
+  animation: festive-sleigh-flyover 15s linear 1.8s infinite;
+  will-change: transform, opacity;
+}
