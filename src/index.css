@@ -105,3 +105,224 @@ body {
     scroll-behavior: auto !important;
   }
 }
+
+/* Festive overlay animations (stars, snowfall, shooting star) */
+@keyframes festive-twinkle {
+  0%,
+  100% {
+    opacity: 0.14;
+    transform: scale(0.9);
+  }
+  50% {
+    opacity: 0.58;
+    transform: scale(1.25);
+  }
+}
+
+@keyframes festive-snowfall {
+  0% {
+    transform: translate3d(0, -8vh, 0);
+  }
+  50% {
+    transform: translate3d(var(--festive-drift, 12px), 52vh, 0);
+  }
+  100% {
+    transform: translate3d(0, 108vh, 0);
+  }
+}
+
+@keyframes festive-shooting-star {
+  0%,
+  84% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) rotate(-24deg) scaleX(0.4);
+  }
+  87% {
+    opacity: 0.72;
+    transform: translate3d(-45px, 20px, 0) rotate(-24deg) scaleX(1);
+  }
+  92% {
+    opacity: 0;
+    transform: translate3d(-150px, 66px, 0) rotate(-24deg) scaleX(0.6);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-150px, 66px, 0) rotate(-24deg) scaleX(0.4);
+  }
+}
+
+@keyframes festive-sparkle-flash {
+  0%,
+  88%,
+  100% {
+    opacity: 0;
+    transform: scale(0.4) rotate(0deg);
+  }
+  92% {
+    opacity: 0.65;
+    transform: scale(1.15) rotate(30deg);
+  }
+  96% {
+    opacity: 0;
+    transform: scale(0.5) rotate(60deg);
+  }
+}
+
+.festive-star {
+  position: absolute;
+  border-radius: 9999px;
+  animation-name: festive-twinkle;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  will-change: transform, opacity;
+}
+
+.festive-star--white {
+  background-color: rgba(248, 250, 252, 0.9);
+  box-shadow: 0 0 6px rgba(226, 232, 240, 0.45);
+}
+
+.festive-star--gold {
+  background-color: rgba(253, 230, 138, 0.9);
+  box-shadow: 0 0 8px rgba(251, 191, 36, 0.4);
+}
+
+.festive-flake {
+  position: absolute;
+  top: -6vh;
+  border-radius: 9999px;
+  animation-name: festive-snowfall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+
+.festive-flake--white {
+  background-color: rgba(241, 245, 249, 0.85);
+  box-shadow: 0 0 5px rgba(226, 232, 240, 0.35);
+}
+
+.festive-flake--gold {
+  background-color: rgba(253, 230, 138, 0.82);
+  box-shadow: 0 0 6px rgba(251, 191, 36, 0.3);
+}
+
+.festive-shooting-star {
+  position: absolute;
+  top: 10%;
+  right: 8%;
+  width: 76px;
+  height: 1.5px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, rgba(253, 230, 138, 0.85), rgba(248, 250, 252, 0.3), transparent);
+  box-shadow: 0 0 8px rgba(253, 230, 138, 0.4);
+  opacity: 0;
+  animation: festive-shooting-star 13s ease-out infinite;
+  will-change: transform, opacity;
+}
+
+.festive-sparkle-flash {
+  position: absolute;
+  top: 14%;
+  right: 12%;
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(254, 243, 199, 0.95) 0%, rgba(253, 230, 138, 0.35) 55%, transparent 100%);
+  box-shadow: 0 0 12px rgba(253, 230, 138, 0.55);
+  opacity: 0;
+  animation: festive-sparkle-flash 11s ease-in-out 4s infinite;
+  will-change: transform, opacity;
+}
+
+/* Santa sleigh & reindeer header flyover: ~6s glide across, ~9s pause between passes */
+@keyframes festive-sleigh-flyover {
+  0% {
+    opacity: 0;
+    transform: translate3d(-220px, 4px, 0);
+  }
+  4% {
+    opacity: 1;
+    transform: translate3d(-140px, 2px, 0);
+  }
+  20% {
+    opacity: 1;
+    transform: translate3d(50vw, -4px, 0);
+  }
+  38% {
+    opacity: 1;
+    transform: translate3d(calc(100vw + 40px), 1px, 0);
+  }
+  41%,
+  100% {
+    opacity: 0;
+    transform: translate3d(calc(100vw + 240px), 0, 0);
+  }
+}
+
+.festive-sleigh-track {
+  animation: festive-sleigh-flyover 15s linear 1.8s infinite;
+  will-change: transform, opacity;
+}
+
+/* Waving Santa corner badge: GPU-accelerated bob & arm wave */
+@keyframes festive-santa-bob {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -3px, 0);
+  }
+}
+
+@keyframes festive-santa-wave {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(-14deg);
+  }
+  50% {
+    transform: rotate(6deg);
+  }
+  75% {
+    transform: rotate(-10deg);
+  }
+}
+
+.festive-santa-bob {
+  animation: festive-santa-bob 3.4s ease-in-out infinite;
+  will-change: transform;
+}
+
+.festive-santa-arm {
+  transform-box: fill-box;
+  transform-origin: 85% 90%;
+  animation: festive-santa-wave 2.2s ease-in-out infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .festive-star,
+  .festive-flake,
+  .festive-shooting-star,
+  .festive-sparkle-flash,
+  .festive-sleigh-track,
+  .festive-santa-bob,
+  .festive-santa-arm {
+    animation: none !important;
+  }
+
+  .festive-flake,
+  .festive-shooting-star,
+  .festive-sparkle-flash,
+  .festive-sleigh-track {
+    display: none;
+  }
+
+  .festive-star {
+    opacity: 0.25;
+  }
+}

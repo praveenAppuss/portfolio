@@ -3,11 +3,15 @@ import Loader from './components/Loader'
 import ScrollProgress from './components/ScrollProgress'
 import CustomCursor from './components/CustomCursor'
 import BackToTop from './components/BackToTop'
+import FestiveOverlay from './components/FestiveOverlay'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import About from './components/About'
 import Skills from './components/Skills'
 import Projects from './components/Projects'
+
+// Toggle this flag to false to disable the holiday overlay in one line.
+const ENABLE_FESTIVE_OVERLAY = true
 
 const Timeline = lazy(() => import('./components/Timeline'))
 const Services = lazy(() => import('./components/Services'))
@@ -30,6 +34,7 @@ export default function App() {
   return (
     <>
       <Loader show={loading} />
+      {ENABLE_FESTIVE_OVERLAY && <FestiveOverlay />}
       <ScrollProgress />
       <CustomCursor />
       <Navbar />
