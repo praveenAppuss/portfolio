@@ -264,3 +264,65 @@ body {
   animation: festive-sleigh-flyover 15s linear 1.8s infinite;
   will-change: transform, opacity;
 }
+
+/* Waving Santa corner badge: GPU-accelerated bob & arm wave */
+@keyframes festive-santa-bob {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -3px, 0);
+  }
+}
+
+@keyframes festive-santa-wave {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(-14deg);
+  }
+  50% {
+    transform: rotate(6deg);
+  }
+  75% {
+    transform: rotate(-10deg);
+  }
+}
+
+.festive-santa-bob {
+  animation: festive-santa-bob 3.4s ease-in-out infinite;
+  will-change: transform;
+}
+
+.festive-santa-arm {
+  transform-box: fill-box;
+  transform-origin: 85% 90%;
+  animation: festive-santa-wave 2.2s ease-in-out infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .festive-star,
+  .festive-flake,
+  .festive-shooting-star,
+  .festive-sparkle-flash,
+  .festive-sleigh-track,
+  .festive-santa-bob,
+  .festive-santa-arm {
+    animation: none !important;
+  }
+
+  .festive-flake,
+  .festive-shooting-star,
+  .festive-sparkle-flash,
+  .festive-sleigh-track {
+    display: none;
+  }
+
+  .festive-star {
+    opacity: 0.25;
+  }
+}
