@@ -39,7 +39,7 @@ const SNOW_PARTICLES = [
  * Uses pointer-events: none and subtle opacity so page readability and interactions stay unaffected.
  */
 export default function FestiveOverlay() {
-  // Primary: /public/santa.webm (VP9 with alpha), fallback: /public/santa.gif, or null if absent.
+  // Primary: /public/santa.mp4, fallback: /public/santa.gif, or null if absent.
   const [mediaMode, setMediaMode] = useState('video')
   const [mediaReady, setMediaReady] = useState(false)
   const prefersReducedMotion = useReducedMotion()
@@ -163,9 +163,7 @@ export default function FestiveOverlay() {
       </div>
 
       {/*
-        Fixed bottom-right live-action Santa cutout overlay (transparent WebM primary, GIF fallback).
-        Drop your transparent VP9 WebM at public/santa.webm or animated GIF at public/santa.gif
-        (see public/santa-README.md for encoding notes).
+        Fixed bottom-right live-action Santa overlay (MP4 with mix-blend-screen primary, GIF fallback).
       */}
       {!prefersReducedMotion && mediaMode !== 'none' && (
         <div
@@ -185,11 +183,11 @@ export default function FestiveOverlay() {
                 setMediaReady(false)
                 setMediaMode('gif')
               }}
-              className="h-full w-auto object-contain object-right-bottom drop-shadow-[0_10px_24px_rgba(0,0,0,0.6)]"
+              className="h-full w-auto object-contain object-right-bottom mix-blend-screen"
             >
               <source
-                src="/santa.webm"
-                type="video/webm"
+                src="/santa.mp4"
+                type="video/mp4"
                 onError={() => {
                   setMediaReady(false)
                   setMediaMode('gif')
