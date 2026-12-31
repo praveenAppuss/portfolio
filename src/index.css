@@ -267,12 +267,12 @@ body {
 
 /* Bottom-right live-action Santa cutout sizing */
 .festive-live-santa {
-  height: 100px;
+  height: 105px;
 }
 
 @media (min-width: 640px) {
   .festive-live-santa {
-    height: 155px;
+    height: 160px;
   }
 }
 

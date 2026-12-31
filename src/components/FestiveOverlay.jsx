@@ -163,13 +163,15 @@ export default function FestiveOverlay() {
       </div>
 
       {/*
-        Fixed bottom-right live-action Santa overlay (MP4 with mix-blend-screen primary, GIF fallback).
+        Fixed bottom-right live-action Santa overlay (MP4 with mix-blend-screen on outermost wrapper).
+        Keeping mix-blend-screen on the outermost fixed element (without opacity or drop-shadow)
+        lets black pixels blend out directly against the dark portfolio background.
       */}
       {!prefersReducedMotion && mediaMode !== 'none' && (
         <div
           aria-hidden="true"
-          className={`festive-live-santa fixed bottom-0 right-4 pointer-events-none z-40 select-none transition-opacity duration-300 ${
-            mediaReady ? 'opacity-100' : 'opacity-0'
+          className={`festive-live-santa fixed bottom-0 right-2 sm:right-4 pointer-events-none z-40 select-none mix-blend-screen ${
+            mediaReady ? '' : 'invisible'
           }`}
         >
           {mediaMode === 'video' ? (
@@ -183,7 +185,7 @@ export default function FestiveOverlay() {
                 setMediaReady(false)
                 setMediaMode('gif')
               }}
-              className="h-full w-auto object-contain object-right-bottom mix-blend-screen"
+              className="h-full w-auto object-contain object-right-bottom scale-[1.22] origin-bottom-right translate-x-[16%] translate-y-[6%] contrast-[1.06]"
             >
               <source
                 src="/santa.mp4"
@@ -204,7 +206,7 @@ export default function FestiveOverlay() {
                 setMediaReady(false)
                 setMediaMode('none')
               }}
-              className="h-full w-auto object-contain object-right-bottom drop-shadow-[0_10px_24px_rgba(0,0,0,0.6)]"
+              className="h-full w-auto object-contain object-right-bottom"
             />
           )}
         </div>
