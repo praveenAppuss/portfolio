@@ -235,34 +235,45 @@ body {
   will-change: transform, opacity;
 }
 
-/* Santa sleigh & reindeer header flyover: ~6s glide across, ~9s pause between passes */
+/* Santa sleigh & reindeer header flyover: ~7s glide across, ~9s pause between passes */
 @keyframes festive-sleigh-flyover {
   0% {
     opacity: 0;
-    transform: translate3d(-220px, 4px, 0);
+    transform: translate3d(-340px, 0, 0);
   }
   4% {
     opacity: 1;
-    transform: translate3d(-140px, 2px, 0);
+    transform: translate3d(-240px, 0, 0);
   }
-  20% {
+  42% {
     opacity: 1;
-    transform: translate3d(50vw, -4px, 0);
+    transform: translate3d(calc(100vw + 40px), 0, 0);
   }
-  38% {
-    opacity: 1;
-    transform: translate3d(calc(100vw + 40px), 1px, 0);
-  }
-  41%,
+  45%,
   100% {
     opacity: 0;
-    transform: translate3d(calc(100vw + 240px), 0, 0);
+    transform: translate3d(calc(100vw + 360px), 0, 0);
+  }
+}
+
+@keyframes festive-sleigh-bob {
+  0%,
+  100% {
+    transform: translate3d(0, 2px, 0) rotate(1.1deg);
+  }
+  50% {
+    transform: translate3d(0, -5px, 0) rotate(-1.6deg);
   }
 }
 
 .festive-sleigh-track {
-  animation: festive-sleigh-flyover 15s linear 1.8s infinite;
+  animation: festive-sleigh-flyover 16s linear 1.6s infinite;
   will-change: transform, opacity;
+}
+
+.festive-sleigh-bob {
+  animation: festive-sleigh-bob 2.6s ease-in-out infinite;
+  will-change: transform;
 }
 
 /* Bottom-right live-action Santa cutout sizing */
@@ -287,7 +298,8 @@ body {
   .festive-flake,
   .festive-shooting-star,
   .festive-sparkle-flash,
-  .festive-sleigh-track {
+  .festive-sleigh-track,
+  .festive-sleigh-bob {
     animation: none !important;
   }
 
@@ -295,6 +307,7 @@ body {
   .festive-shooting-star,
   .festive-sparkle-flash,
   .festive-sleigh-track,
+  .festive-sleigh-bob,
   .festive-live-santa {
     display: none !important;
   }
