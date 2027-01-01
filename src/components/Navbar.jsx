@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
 import { HiBars3, HiXMark, HiOutlineDocumentArrowDown } from 'react-icons/hi2'
 import { useResumeAvailable } from '../hooks/useResumeAvailable'
+import ThemeSwitcher from './ThemeSwitcher'
 
 const navLinks = [
   { id: 'hero', label: 'Home', href: '#hero' },
@@ -121,8 +122,8 @@ export default function Navbar() {
       ref={headerRef}
       className={`sticky top-0 z-[60] transition-colors duration-200 border-b ${
         scrolled
-          ? 'bg-base-900/90 backdrop-blur-md border-white/[0.08] shadow-sm'
-          : 'bg-base-900/70 backdrop-blur-sm border-transparent'
+          ? 'theme-header--scrolled backdrop-blur-md shadow-sm'
+          : 'theme-header backdrop-blur-sm'
       }`}
     >
       <a
@@ -133,7 +134,7 @@ export default function Navbar() {
       </a>
 
       <div className="container-shell">
-        <nav aria-label="Primary navigation" className="flex items-center justify-between h-16 sm:h-[70px] gap-4">
+        <nav aria-label="Primary navigation" className="flex items-center justify-between h-16 sm:h-[70px] gap-3 lg:gap-4">
           <a
             href="#hero"
             onClick={(e) => handleNavClick(e, 'hero')}
@@ -142,7 +143,7 @@ export default function Navbar() {
             Praveen MP<span className="text-accent-cyan">.</span>
           </a>
 
-          <ul className="hidden md:flex items-center gap-1 lg:gap-2">
+          <ul className="hidden md:flex items-center gap-0.5 lg:gap-1.5">
             {navLinks.map((link) => {
               const isActive = activeId === link.id
               return (
@@ -151,7 +152,7 @@ export default function Navbar() {
                     href={link.href}
                     onClick={(e) => handleNavClick(e, link.id)}
                     aria-current={isActive ? 'location' : undefined}
-                    className={`relative px-3 py-2 rounded-lg text-sm font-medium transition-colors focus-ring ${
+                    className={`relative px-2 lg:px-3 py-2 rounded-lg text-xs lg:text-sm font-medium transition-colors focus-ring ${
                       isActive ? 'text-accent-cyan bg-accent-cyan/[0.08]' : 'text-ink-400 hover:text-ink-100 hover:bg-white/[0.04]'
                     }`}
                   >
@@ -162,14 +163,15 @@ export default function Navbar() {
             })}
           </ul>
 
-          <div className="hidden md:flex items-center gap-3 shrink-0">
+          <div className="hidden md:flex items-center gap-2 lg:gap-2.5 shrink-0">
+            <ThemeSwitcher variant="dropdown" />
             {hasResume && (
               <a
                 href="/resume.pdf"
                 download="Praveen_MP_Resume.pdf"
                 target="_blank"
                 rel="noreferrer"
-                className="btn-secondary !py-2 !px-3.5 !text-xs border-accent-cyan/30 hover:border-accent-cyan/60"
+                className="btn-secondary !py-2 !px-3 lg:!px-3.5 !text-xs !min-h-0 border-accent-cyan/30 hover:border-accent-cyan/60"
               >
                 <HiOutlineDocumentArrowDown className="text-sm text-accent-cyan shrink-0" />
                 Resume
@@ -235,6 +237,9 @@ export default function Navbar() {
                     </a>
                   </li>
                 )}
+                <li>
+                  <ThemeSwitcher variant="list" />
+                </li>
               </ul>
             </motion.div>
           )}

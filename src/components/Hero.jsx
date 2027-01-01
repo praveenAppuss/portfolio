@@ -24,7 +24,7 @@ const codeLines = [
 const tokenColor = {
   kw: 'text-accent-blue',
   cls: 'text-accent-cyan',
-  fn: 'text-sky-300',
+  fn: 'text-ink-100',
   var: 'text-ink-200',
   str: 'text-emerald-400',
   pl: 'text-ink-400',
@@ -143,7 +143,7 @@ export default function Hero() {
           transition={{ duration: prefersReducedMotion ? 0 : 0.45, delay: prefersReducedMotion ? 0 : 0.08, ease: 'easeOut' }}
           className="lg:col-span-5 min-w-0 w-full max-w-lg lg:max-w-none mx-auto"
         >
-          <div className="rounded-2xl bg-base-800/95 border border-white/[0.08] shadow-card overflow-hidden">
+          <div className="card !p-0 overflow-hidden">
             <div className="flex items-center justify-between px-4 py-3 border-b border-white/[0.06] bg-base-900/60">
               <div className="flex items-center gap-1.5">
                 <span className="w-2.5 h-2.5 rounded-full bg-white/15" />

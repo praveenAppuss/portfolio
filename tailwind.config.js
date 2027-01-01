@@ -6,25 +6,25 @@ export default {
     extend: {
       colors: {
         base: {
-          950: '#050810',
-          900: '#070B14',
-          850: '#0A101D',
-          800: '#0D1424',
-          700: '#151F33',
-          600: '#1E293B',
+          950: 'rgb(var(--color-base-950) / <alpha-value>)',
+          900: 'rgb(var(--color-base-900) / <alpha-value>)',
+          850: 'rgb(var(--color-base-850) / <alpha-value>)',
+          800: 'rgb(var(--color-base-800) / <alpha-value>)',
+          700: 'rgb(var(--color-base-700) / <alpha-value>)',
+          600: 'rgb(var(--color-base-600) / <alpha-value>)',
         },
         ink: {
-          100: '#F1F5F9',
-          200: '#E2E8F0',
-          300: '#CBD5E1',
-          400: '#94A3B8',
-          500: '#7E8DA3',
-          700: '#334155',
+          100: 'rgb(var(--color-ink-100) / <alpha-value>)',
+          200: 'rgb(var(--color-ink-200) / <alpha-value>)',
+          300: 'rgb(var(--color-ink-300) / <alpha-value>)',
+          400: 'rgb(var(--color-ink-400) / <alpha-value>)',
+          500: 'rgb(var(--color-ink-500) / <alpha-value>)',
+          700: 'rgb(var(--color-ink-700) / <alpha-value>)',
         },
         accent: {
-          blue: '#3B82F6',
-          purple: '#8B5CF6',
-          cyan: '#22D3EE',
+          blue: 'rgb(var(--color-accent-blue) / <alpha-value>)',
+          purple: 'rgb(var(--color-accent-purple) / <alpha-value>)',
+          cyan: 'rgb(var(--color-accent-cyan) / <alpha-value>)',
         },
       },
       fontFamily: {
@@ -34,12 +34,12 @@ export default {
       },
       backgroundImage: {
         'grid-lines':
-          'linear-gradient(to right, rgba(148,163,184,0.04) 1px, transparent 1px), linear-gradient(to bottom, rgba(148,163,184,0.04) 1px, transparent 1px)',
+          'linear-gradient(to right, var(--grid-line-color) 1px, transparent 1px), linear-gradient(to bottom, var(--grid-line-color) 1px, transparent 1px)',
         'accent-gradient': 'linear-gradient(90deg, #3B82F6 0%, #8B5CF6 50%, #22D3EE 100%)',
       },
       boxShadow: {
-        card: '0 1px 2px rgba(0, 0, 0, 0.35), 0 10px 24px -10px rgba(0, 0, 0, 0.5)',
-        'card-hover': '0 4px 12px rgba(0, 0, 0, 0.4), 0 12px 28px -10px rgba(34, 211, 238, 0.1)',
+        card: 'var(--card-shadow)',
+        'card-hover': 'var(--card-hover-shadow)',
         glass: '0 8px 24px rgba(0, 0, 0, 0.4)',
       },
       keyframes: {
