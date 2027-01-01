@@ -10,8 +10,8 @@ export default function ScrollProgress() {
 
   return (
     <motion.div
-      style={{ scaleX }}
-      className="fixed top-0 left-0 right-0 h-[2px] origin-left bg-accent-cyan/80 z-[70]"
+      style={{ scaleX, background: 'var(--scroll-progress-bg)' }}
+      className="fixed top-0 left-0 right-0 h-[2px] origin-left z-[70]"
       aria-hidden="true"
     />
   )

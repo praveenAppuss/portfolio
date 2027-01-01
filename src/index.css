@@ -2,9 +2,131 @@
 @tailwind components;
 @tailwind utilities;
 
+:root,
+[data-theme='original'] {
+  --color-base-950: 5 8 16;
+  --color-base-900: 7 11 20;
+  --color-base-850: 10 16 29;
+  --color-base-800: 13 20 36;
+  --color-base-700: 21 31 51;
+  --color-base-600: 30 41 59;
+  --color-ink-100: 241 245 249;
+  --color-ink-200: 226 232 240;
+  --color-ink-300: 203 213 225;
+  --color-ink-400: 148 163 184;
+  --color-ink-500: 126 141 163;
+  --color-ink-700: 51 65 85;
+  --color-accent-blue: 59 130 246;
+  --color-accent-purple: 139 92 246;
+  --color-accent-cyan: 34 211 238;
+
+  --body-bg-image: radial-gradient(ellipse 80% 45% at 50% -10%, rgba(34, 211, 238, 0.07), transparent 65%);
+  --card-bg: rgba(13, 20, 36, 0.9);
+  --card-border: rgba(255, 255, 255, 0.08);
+  --card-hover-border: rgba(255, 255, 255, 0.15);
+  --card-backdrop: none;
+  --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 10px 24px -10px rgba(0, 0, 0, 0.5);
+  --card-hover-shadow: 0 4px 12px rgba(0, 0, 0, 0.4), 0 12px 28px -10px rgba(34, 211, 238, 0.1);
+  --surface-subtle-bg: rgba(7, 11, 20, 0.75);
+  --surface-subtle-border: rgba(255, 255, 255, 0.07);
+  --header-scrolled-bg: rgba(7, 11, 20, 0.9);
+  --header-top-bg: rgba(7, 11, 20, 0.7);
+  --header-border: rgba(255, 255, 255, 0.08);
+  --btn-primary-bg: #3b82f6;
+  --btn-primary-hover: #2563eb;
+  --btn-primary-fg: #ffffff;
+  --btn-primary-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --selection-bg: rgba(34, 211, 238, 0.25);
+  --scroll-progress-bg: rgba(34, 211, 238, 0.8);
+  --scrollbar-thumb: #1e293b;
+  --scrollbar-thumb-hover: #334155;
+  --grid-line-color: rgba(148, 163, 184, 0.04);
+}
+
+[data-theme='obsidian'] {
+  --color-base-950: 3 3 4;
+  --color-base-900: 5 5 6;
+  --color-base-850: 12 12 14;
+  --color-base-800: 18 18 21;
+  --color-base-700: 28 28 33;
+  --color-base-600: 39 39 42;
+  --color-ink-100: 250 250 250;
+  --color-ink-200: 228 228 231;
+  --color-ink-300: 212 212 216;
+  --color-ink-400: 161 161 170;
+  --color-ink-500: 142 142 152;
+  --color-ink-700: 63 63 70;
+  --color-accent-blue: 161 161 170;
+  --color-accent-purple: 212 212 216;
+  --color-accent-cyan: 228 228 231;
+
+  --body-bg-image: none;
+  --card-bg: rgba(18, 18, 21, 0.94);
+  --card-border: rgba(255, 255, 255, 0.08);
+  --card-hover-border: rgba(255, 255, 255, 0.22);
+  --card-backdrop: none;
+  --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.55), 0 12px 28px -12px rgba(0, 0, 0, 0.75);
+  --card-hover-shadow: 0 8px 24px rgba(0, 0, 0, 0.7);
+  --surface-subtle-bg: rgba(10, 10, 12, 0.85);
+  --surface-subtle-border: rgba(255, 255, 255, 0.07);
+  --header-scrolled-bg: rgba(5, 5, 6, 0.92);
+  --header-top-bg: rgba(5, 5, 6, 0.78);
+  --header-border: rgba(255, 255, 255, 0.09);
+  --btn-primary-bg: #f4f4f5;
+  --btn-primary-hover: #ffffff;
+  --btn-primary-fg: #09090b;
+  --btn-primary-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+  --selection-bg: rgba(228, 228, 231, 0.22);
+  --scroll-progress-bg: rgba(228, 228, 231, 0.85);
+  --scrollbar-thumb: #27272a;
+  --scrollbar-thumb-hover: #3f3f46;
+  --grid-line-color: rgba(255, 255, 255, 0.03);
+}
+
+[data-theme='aurora'] {
+  --color-base-950: 4 7 20;
+  --color-base-900: 6 9 26;
+  --color-base-850: 11 15 39;
+  --color-base-800: 15 21 50;
+  --color-base-700: 24 33 74;
+  --color-base-600: 36 47 98;
+  --color-ink-100: 243 244 255;
+  --color-ink-200: 226 232 252;
+  --color-ink-300: 203 213 245;
+  --color-ink-400: 152 166 212;
+  --color-ink-500: 132 146 194;
+  --color-ink-700: 64 78 122;
+  --color-accent-blue: 99 102 241;
+  --color-accent-purple: 139 92 246;
+  --color-accent-cyan: 167 139 250;
+
+  --body-bg-image: radial-gradient(ellipse 75% 45% at 18% -8%, rgba(139, 92, 246, 0.16), transparent 60%),
+    radial-gradient(ellipse 65% 40% at 86% 2%, rgba(59, 130, 246, 0.12), transparent 55%);
+  --card-bg: rgba(15, 21, 50, 0.64);
+  --card-border: rgba(167, 139, 250, 0.16);
+  --card-hover-border: rgba(167, 139, 250, 0.34);
+  --card-backdrop: blur(14px);
+  --card-shadow: 0 4px 20px rgba(4, 7, 20, 0.5), 0 0 28px -12px rgba(139, 92, 246, 0.22);
+  --card-hover-shadow: 0 8px 28px rgba(4, 7, 20, 0.58), 0 0 36px -10px rgba(99, 102, 241, 0.28);
+  --surface-subtle-bg: rgba(9, 13, 35, 0.7);
+  --surface-subtle-border: rgba(139, 92, 246, 0.14);
+  --header-scrolled-bg: rgba(6, 9, 26, 0.82);
+  --header-top-bg: rgba(6, 9, 26, 0.62);
+  --header-border: rgba(167, 139, 250, 0.14);
+  --btn-primary-bg: linear-gradient(135deg, #6366f1 0%, #8b5cf6 60%, #38bdf8 100%);
+  --btn-primary-hover: linear-gradient(135deg, #4f46e5 0%, #7c3aed 60%, #0ea5e9 100%);
+  --btn-primary-fg: #ffffff;
+  --btn-primary-shadow: 0 6px 20px -6px rgba(139, 92, 246, 0.45);
+  --selection-bg: rgba(139, 92, 246, 0.32);
+  --scroll-progress-bg: linear-gradient(90deg, #6366f1 0%, #8b5cf6 55%, #38bdf8 100%);
+  --scrollbar-thumb: #242f62;
+  --scrollbar-thumb-hover: #3b4994;
+  --grid-line-color: rgba(139, 92, 246, 0.055);
+}
+
 ::selection {
-  background: rgba(34, 211, 238, 0.25);
-  color: #f1f5f9;
+  background: var(--selection-bg);
+  color: rgb(var(--color-ink-100));
 }
 
 html {
@@ -14,8 +136,10 @@ html {
 }
 
 body {
-  background-color: #070b14;
-  background-image: radial-gradient(ellipse 80% 45% at 50% -10%, rgba(34, 211, 238, 0.07), transparent 65%);
+  background-color: rgb(var(--color-base-900));
+  background-image: var(--body-bg-image);
+  color: rgb(var(--color-ink-200));
+  transition: background-color 220ms ease, color 220ms ease;
   overflow-x: clip;
   width: 100%;
   max-width: 100%;
@@ -26,15 +150,15 @@ body {
   width: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #070b14;
+  background: rgb(var(--color-base-900));
 }
 ::-webkit-scrollbar-thumb {
-  background: #1e293b;
+  background: var(--scrollbar-thumb);
   border-radius: 8px;
-  border: 2px solid #070b14;
+  border: 2px solid rgb(var(--color-base-900));
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #334155;
+  background: var(--scrollbar-thumb-hover);
 }
 
 @layer components {
@@ -59,12 +183,23 @@ body {
   }
 
   .card {
-    @apply rounded-2xl bg-base-800/90 border border-white/[0.08] p-5 sm:p-6 shadow-card
-      transition-all duration-200 hover:border-white/[0.15] hover:shadow-card-hover;
+    background-color: var(--card-bg);
+    border: 1px solid var(--card-border);
+    backdrop-filter: var(--card-backdrop);
+    -webkit-backdrop-filter: var(--card-backdrop);
+    box-shadow: var(--card-shadow);
+    @apply rounded-2xl p-5 sm:p-6 transition-all duration-200;
+  }
+
+  .card:hover {
+    border-color: var(--card-hover-border);
+    box-shadow: var(--card-hover-shadow);
   }
 
   .surface-subtle {
-    @apply rounded-xl bg-base-900/75 border border-white/[0.07];
+    background-color: var(--surface-subtle-bg);
+    border: 1px solid var(--surface-subtle-border);
+    @apply rounded-xl;
   }
 
   .pill-tag {
@@ -72,9 +207,16 @@ body {
   }
 
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 sm:px-5 py-2.5 sm:py-3 min-h-[44px] sm:min-h-0 font-medium text-xs sm:text-sm text-white
-      bg-accent-blue hover:bg-blue-500 transition-colors duration-200 shadow-sm shrink-0
+    background: var(--btn-primary-bg);
+    color: var(--btn-primary-fg);
+    box-shadow: var(--btn-primary-shadow);
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 sm:px-5 py-2.5 sm:py-3 min-h-[44px] sm:min-h-0 font-medium text-xs sm:text-sm
+      transition-all duration-200 shrink-0
       focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-cyan focus-visible:ring-offset-2 focus-visible:ring-offset-base-900;
+  }
+
+  .btn-primary:hover {
+    background: var(--btn-primary-hover);
   }
 
   .btn-secondary {
@@ -86,6 +228,16 @@ body {
 
   .focus-ring {
     @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-cyan focus-visible:ring-offset-2 focus-visible:ring-offset-base-900;
+  }
+
+  .theme-header {
+    background-color: var(--header-top-bg);
+    border-bottom-color: transparent;
+  }
+
+  .theme-header--scrolled {
+    background-color: var(--header-scrolled-bg);
+    border-bottom-color: var(--header-border);
   }
 }
 

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" class="dark">
+<html lang="en" class="dark" data-theme="original">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -17,6 +17,26 @@
     />
     <meta name="author" content="Praveen MP" />
     <meta name="theme-color" content="#070B14" />
+
+    <!-- Pre-paint theme initialization to prevent theme flash on load -->
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('portfolio-theme');
+          var themeColors = {
+            original: '#070B14',
+            obsidian: '#050506',
+            aurora: '#06091A',
+          };
+          var theme = stored && themeColors[stored] ? stored : 'original';
+          document.documentElement.dataset.theme = theme;
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', themeColors[theme]);
+        } catch (e) {
+          document.documentElement.dataset.theme = 'original';
+        }
+      })();
+    </script>
 
     <!-- Google Search Console Verification -->
     <meta name="google-site-verification" content="riid2LBcdBt_RByu3V9-AaV8VUzuL6v6RvcuPxekjrg" />
